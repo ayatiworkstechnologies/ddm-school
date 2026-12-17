@@ -11,3 +11,4 @@ Responsive tests: `npm run build`, then `npm run test:responsive`. Playwright op
 
 Next.js App Router, TypeScript, Tailwind CSS v4. Header and footer navigation are based on the supplied screenshots. Each page has its own folder in `app/`; inner pages contain sample content. This is a frontend scaffold, not a production-ready school website. Replace placeholder content, add approved logo/photos, confirm phone numbers and social URLs, and integrate admissions, portals and CMS before launch. No backend or credentials included. Dependencies/build have not been tested in this environment.
 # ddm-school
+# ddm-school
