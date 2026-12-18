@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import Icon from '@/components/ui/Icon';
-import { navigation } from '@/data/navigation';
+import { menuLinks, navigation } from '@/data/navigation';
 
 const iconButton = 'grid size-11 cursor-pointer place-items-center';
 
@@ -42,7 +42,7 @@ export default function MobileMenu() {
                     <Icon name="chevron" className="size-5 group-open:rotate-180" />
                   </summary>
                   <div className="mb-3 rounded-lg bg-shirt p-2 text-base">
-                    {[...(item.overview === false ? [] : [{ label: `${item.label} overview`, href: item.href }]), ...item.children].map((child) => (
+                    {menuLinks(item).map((child) => (
                       <Link key={child.href} href={child.href} onClick={close} className="block rounded-md p-3 hover:bg-white">
                         {child.label}
                       </Link>

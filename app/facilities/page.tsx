@@ -45,7 +45,7 @@ export default function FacilitiesPage() {
               key={facility.id}
               id={facility.id}
               data-stack-card
-              className="page-gutter scroll-mt-6 bg-white py-12 md:py-16 stack:sticky stack:top-[9rem] stack:border-t stack:border-slate-200 stack:shadow-[0_-30px_40px_-40px_rgb(8_13_50/0.45)]"
+              className="page-gutter scroll-mt-12 bg-white py-12 md:py-16 stack:sticky stack:top-[10.125rem] stack:border-t stack:border-slate-200 stack:shadow-[0_-30px_40px_-40px_rgb(8_13_50/0.45)]"
             >
               <Container className="grid origin-top items-center gap-8 lg:grid-cols-2 lg:gap-16">
                 <div className={index % 2 ? 'lg:order-last' : ''}>
@@ -78,7 +78,7 @@ export default function FacilitiesPage() {
           ))}
         </StackCards>
 
-        <div id="amenities" className="scroll-mt-6">
+        <div id="amenities" className="scroll-mt-12">
           <PageSection title="Campus amenities">
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {amenities.map(({ title, text }) => (

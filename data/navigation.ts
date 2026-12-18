@@ -1,4 +1,4 @@
-import type { NavItem } from '@/types';
+import type { NavItem, NavLink } from '@/types';
 
 export const navigation: NavItem[] = [
   { label: 'Home', href: '/' },
@@ -30,7 +30,8 @@ export const navigation: NavItem[] = [
   { label: 'Contact Us', href: '/contact-us' },
 ];
 
-/** Sub-pages of a section, used by the section landing pages. */
-export function childLinks(href: string) {
-  return navigation.find((item) => item.href === href)?.children ?? [];
-}
+/** Links inside a menu: its overview page first (unless turned off), then its sub-pages. Used by the header, phone menu and footer. */
+export const menuLinks = (item: NavItem): NavLink[] => [
+  ...(item.overview === false ? [] : [{ label: `${item.label} overview`, href: item.href }]),
+  ...(item.children ?? []),
+];

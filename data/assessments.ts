@@ -4,6 +4,7 @@
  */
 export type Assessment = {
   name: string;
+  /** Leave out when every class in the section takes it */
   classes?: string;
   dates: string;
   marks: string;
@@ -80,12 +81,15 @@ export const calendarSections: CalendarSection[] = [
   },
 ];
 
+export const specialWeeks = [
+  'Book Week', 'Mathematics Week', 'Science Week', 'English Week', 'Environment Week', 'Cyber Safety Week',
+  'Safety Awareness Week', 'Healthy Eating Week', 'Performing Arts Week', 'Exhibitions', 'संस्कृत सप्ताह', 'हिन्दी पखवाड़ा',
+];
+
+export const clubs = ['Eco Club', 'Literary & Creative Club', 'Science Club', 'Sports Club', 'Entrepreneurship Club', 'Techno Club'];
+
 export const coCurricular = [
   { name: 'Special assemblies', text: 'To mark special days and events, and to display learning outcomes through skits, plays and songs.' },
-  {
-    name: 'Special weeks',
-    text: 'Book Week, Mathematics Week, Science Week, English Week, Environment Week, Cyber Safety Week, Safety Awareness Week, Healthy Eating Week, Performing Arts Week, exhibitions, संस्कृत सप्ताह and हिन्दी पखवाड़ा.',
-  },
   { name: 'Celebrations', text: 'National and religious festivals.' },
   {
     name: 'Field trips & excursions',
@@ -99,7 +103,6 @@ export const coCurricular = [
     name: 'Workshops & webinars for parents',
     text: 'Keeping parents updated on the best child-rearing practices, parenting styles and handling the challenges of a child’s development.',
   },
-  { name: 'Clubs', text: 'Eco Club, Literary & Creative Club, Science Club, Sports Club, Entrepreneurship Club and Techno Club.' },
 ];
 
 export const coCurricularNotes = [

@@ -36,7 +36,7 @@ function countUp(element: HTMLElement) {
 
 /**
  * Plays each section's entrance once, as it scrolls into view. Styles are in globals.css under "Section entrances".
- * Mark elements with data-reveal="line | title | rise | photo | photos | cards | slide", and figures with data-count.
+ * Mark elements with data-reveal="line | title | rise | photo | photos | cards | slide | name | drop", and figures with data-count.
  * Content is only hidden from here, so without JavaScript or with reduced motion everything simply shows.
  */
 export default function ScrollReveal() {
@@ -59,7 +59,8 @@ export default function ScrollReveal() {
 
     // Anything already on screen or scrolled past stays as it is
     const elements = [...document.querySelectorAll<HTMLElement>('main [data-reveal], main [data-count]')].filter(
-      (element) => element.getBoundingClientRect().top > window.innerHeight,
+      // "name" keeps its first letter showing while it waits, so it can also start on screen
+      (element) => element.getBoundingClientRect().top > window.innerHeight * (element.dataset.reveal === 'name' ? 0.5 : 1),
     );
     for (const element of elements) {
       if (element.dataset.reveal) element.dataset.state = 'wait';

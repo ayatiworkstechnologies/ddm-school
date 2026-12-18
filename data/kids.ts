@@ -6,25 +6,36 @@ export const kidsIntro = [
 
 export const kidsValues = ['Loving & caring nurture', 'Sensory & play learning', 'Child-safe environment', 'Joyful socialization'];
 
-export const ageGroups = [
+/** fromMonths and toMonths repeat `age` in months, for the date of birth finder. Keep them in step. */
+export const ageGroups: { name: string; alias?: string; age: string; fromMonths: number; toMonths: number; text: string }[] = [
   {
     name: 'Playgroup / Nuvo',
     age: '1.5 – 2.5 years',
+    fromMonths: 18,
+    toMonths: 30,
     text: 'Gentle separation from parents, sensory exploration, tactile toys, and rhythm play.',
   },
   {
     name: 'Nursery',
     age: '2.5 – 3.5 years',
+    fromMonths: 30,
+    toMonths: 42,
     text: 'Phonics initiation, color recognition, fine motor skill enhancement, and creative art.',
   },
   {
     name: 'Junior KG',
+    alias: 'LKG',
     age: '3.5 – 4.5 years',
+    fromMonths: 42,
+    toMonths: 54,
     text: 'Sentence formation, basic numerical concepts, science curiosity, and group activities.',
   },
   {
     name: 'Senior KG',
+    alias: 'UKG',
     age: '4.5 – 5.5 years',
+    fromMonths: 54,
+    toMonths: 66,
     text: 'Complete readiness for formal primary school (Class 1) with fluent reading & numeracy.',
   },
 ];

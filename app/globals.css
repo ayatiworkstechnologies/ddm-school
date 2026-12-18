@@ -173,7 +173,7 @@ a, button, summary { outline-offset: 5px; }
 /* Section entrances, started by components/home/ScrollReveal.tsx.
    "wait" hides an element until it scrolls into view; "in" plays its entrance once. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-state='wait']:not([data-reveal='photos'], [data-reveal='cards'], [data-reveal='slide']),
+  [data-state='wait']:not([data-reveal='photos'], [data-reveal='cards'], [data-reveal='slide'], [data-reveal='name']),
   [data-state='wait']:is([data-reveal='photos'], [data-reveal='cards'], [data-reveal='slide']) > * { opacity: 0; }
 
   [data-state='in'] {
@@ -190,6 +190,54 @@ a, button, summary { outline-offset: 5px; }
     > :nth-child(5) { animation-delay: 360ms !important; }
     > :nth-child(n + 6) { animation-delay: 450ms !important; }
   }
+
+  /* Three school words on the About page: the red D, D, M stand alone, then each opens out into its word */
+  [data-reveal='name'] > :last-child { --closed: inset(-20% 100% -20% 0); }
+  [data-state='wait'][data-reveal='name'] > :last-child { clip-path: var(--closed); }
+  [data-state='in'][data-reveal='name'] > :last-child {
+    animation: reveal-name 900ms cubic-bezier(0.65, 0, 0.2, 1) backwards;
+    animation-delay: calc(400ms + var(--n, 0) * 300ms) !important;
+  }
+  @keyframes reveal-name { from { clip-path: var(--closed); translate: -0.12em 0; } to { clip-path: inset(-20% 0 -20% 0); } }
+
+  /* Faculty page: teachers appear one after another, like a roll call. Those on screen start with the page;
+     the rest start as their row scrolls into view. */
+  .roll-call {
+    > li { animation: reveal-photo 800ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    > li:nth-child(5n + 1) { --turn: 0; }
+    > li:nth-child(5n + 2) { --turn: 1; }
+    > li:nth-child(5n + 3) { --turn: 2; }
+    > li:nth-child(5n + 4) { --turn: 3; }
+    > li:nth-child(5n) { --turn: 4; }
+    > li { animation-delay: calc(500ms + var(--turn) * 140ms); }
+    > li[data-state='in'] { animation-delay: calc(var(--turn) * 140ms); }
+    @variant max-md {
+      > li:nth-child(odd) { --turn: 0; }
+      > li:nth-child(even) { --turn: 1; }
+    }
+  }
+
+  /* Curriculum page: the steps from Nursery to Class XII rise one after another */
+  .stairs[data-state='in'] > * { animation-duration: 600ms; animation-delay: calc(var(--i) * 70ms) !important; }
+
+  /* DDM Kids page: toy blocks drop onto the pile one by one, with a small bounce */
+  [data-state='in'][data-reveal='drop'] > * {
+    animation: block-drop 650ms backwards;
+    animation-delay: calc(var(--i) * 220ms) !important;
+  }
+  @keyframes block-drop {
+    0% { opacity: 0; translate: 0 -7rem; rotate: -8deg; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+    55% { opacity: 1; translate: 0; rotate: 0deg; animation-timing-function: ease-out; }
+    75% { translate: 0 -0.75rem; rotate: 2deg; animation-timing-function: ease-in; }
+    100% { translate: 0; rotate: 0deg; }
+  }
+
+  /* Photo banner (PhotoHero): the photo eases back to its normal size while the title rises in */
+  .photo-settle { animation: photo-settle 2400ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  @keyframes photo-settle { from { scale: 1.12; } }
+  .intro-rise > * { animation: reveal-rise 800ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .intro-rise > :nth-child(2) { animation-delay: 270ms; }
+  .intro-rise > :nth-child(3) { animation-delay: 420ms; }
 
   @keyframes reveal-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes reveal-title { from { opacity: 0; translate: 0 45%; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }

@@ -1,17 +1,22 @@
 import type { Metadata } from 'next';
-import SamplePage from '@/components/shared/SamplePage';
+import LegalPage from '@/components/shared/LegalPage';
+import { termsSections, termsSummary } from '@/data/legal';
+import library from '@/public/images/library.jpg';
 
-export const metadata: Metadata = { title: 'Terms and Conditions' };
+export const metadata: Metadata = {
+  title: 'Terms and Conditions',
+  description: 'The terms for using the D.D.M Public School, Korba, website and the information on it.',
+};
 
 export default function TermsAndConditionsPage() {
   return (
-    <SamplePage
-      title="Terms and Conditions"
-      sections={[
-        'Use of this website',
-        'Content ownership',
-        'Contact',
-      ]}
+    <LegalPage
+      title="Terms & Conditions"
+      intro="The simple rules for using this website and the information on it."
+      photo={{ src: library, alt: 'Senior students reading at a long table in the school library', position: 'object-top' }}
+      summary={termsSummary}
+      sections={termsSections}
+      related={{ label: 'Privacy Policy', href: '/privacy-policy' }}
     />
   );
 }

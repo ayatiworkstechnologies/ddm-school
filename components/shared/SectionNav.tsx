@@ -64,7 +64,7 @@ export default function SectionNav({ links, action }: Props) {
   return (
     <div className="sticky top-[4.5rem] z-30 border-b border-slate-200 bg-white/95 backdrop-blur lg:top-[4.75rem]">
       <div className="page-gutter">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 py-3 wide:max-w-none">
+        <div className="mx-auto flex max-w-7xl items-center gap-4 pt-7 pb-5 wide:max-w-none">
           <nav aria-label="On this page" className="-mx-6 flex min-w-0 flex-1 gap-2 overflow-x-auto px-6 [scrollbar-width:none] lg:mx-0 lg:px-0">
             {links.map(({ id, label }) => {
               const active = id === current;

@@ -47,7 +47,7 @@ const td = 'px-4 py-3';
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-6">
+    <div id={id} className="scroll-mt-12">
       <PageSection title={title}>{children}</PageSection>
     </div>
   );

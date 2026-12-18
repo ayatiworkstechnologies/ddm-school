@@ -1,29 +1,13 @@
+import { menuLinks, navigation } from '@/data/navigation';
 import type { FooterGroup, NavLink } from '@/types';
 
+/**
+ * Built from the header menu, so the two always match: one column per dropdown,
+ * then one for the single links. To change a link, edit data/navigation.ts.
+ */
 export const footerGroups: FooterGroup[] = [
-  {
-    title: 'About & Governance',
-    links: [
-      { label: 'Home', href: '/' },
-      { label: 'About DDM School', href: '/about-us/about-ddm-school' },
-      { label: 'CBSE Mandatory Disclosure', href: '/mandatory-disclosure' },
-      { label: 'Faculty & Staff', href: '/about-us/faculty-and-staff' },
-      { label: 'School Toppers & Merits', href: '/about-us/school-toppers' },
-      { label: 'Student Alumni', href: '/about-us/student-alumni' },
-      { label: 'Contact Us', href: '/contact-us' },
-    ],
-  },
-  {
-    title: 'Academics & Campus',
-    links: [
-      { label: 'Academic Curriculum', href: '/academics/curriculum-overview' },
-      { label: 'DDM Kids Pre-School', href: '/academics/ddm-kids-pre-school' },
-      { label: 'Campus Facilities & Labs', href: '/facilities' },
-      { label: 'Admissions Guidelines', href: '/admissions' },
-      { label: 'Campus Photo Gallery', href: '/gallery' },
-      { label: 'Educational Insights & News', href: '/blog' },
-    ],
-  },
+  ...navigation.filter(({ children }) => children).map((item) => ({ title: item.label, links: menuLinks(item) })),
+  { title: 'Quick Links', links: navigation.filter(({ children }) => !children) },
 ];
 
 export const legalLinks: NavLink[] = [

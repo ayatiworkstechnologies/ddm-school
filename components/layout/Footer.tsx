@@ -15,8 +15,8 @@ const contactIcon = 'mt-0.5 size-5 shrink-0 text-gold';
 export default function Footer() {
   return (
     <footer className="bg-brand-deep page-gutter py-14 text-slate-300">
-      <div className="mx-auto grid max-w-7xl wide:max-w-none gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-8 xl:gap-12">
-        <section>
+      <div className="mx-auto grid max-w-7xl wide:max-w-none gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.35fr] lg:gap-8 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+        <section className="sm:max-xl:col-span-full">
           <Link href="/" className="flex items-center gap-3 text-white">
             <Image src={logo} alt="" sizes="64px" className="size-16 rounded-full bg-white p-1" />
             <span>
