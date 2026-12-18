@@ -52,7 +52,7 @@ export default function About() {
                 </p>
               ))}
               <Link
-                href="/about-us"
+                href="/about-us/about-ddm-school"
                 aria-label="More about our school"
                 className="glass grid w-20 shrink-0 max-[23rem]:w-12 place-items-center hover:bg-accent md:w-28"
               >

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import SectionMarker from '@/components/shared/SectionMarker';
 import Container from '@/components/ui/Container';
-import { articles, notices } from '@/data/home';
+import { postsByDate } from '@/data/blog';
+import { notices } from '@/data/home';
 
 export default function Notices() {
   return (
@@ -23,9 +24,9 @@ export default function Notices() {
         <div>
           <h2 data-reveal="title" className="display text-5xl">From the blog</h2>
           <ul data-reveal="cards" className="mt-4 space-y-5 pt-4">
-            {articles.map((title) => (
-              <li key={title}>
-                <Link href="/blog" className="-my-3 block py-3 leading-snug text-brand underline decoration-slate-300 underline-offset-4 hover:decoration-accent">
+            {postsByDate.slice(0, 3).map(({ slug, title }) => (
+              <li key={slug}>
+                <Link href={`/blog/${slug}`} className="-my-3 block py-3 leading-snug text-brand underline decoration-slate-300 underline-offset-4 hover:decoration-accent">
                   {title}
                 </Link>
               </li>

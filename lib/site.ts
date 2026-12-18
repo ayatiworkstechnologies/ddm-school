@@ -16,5 +16,5 @@ export const site = {
   /** Put the brochure PDF in public/documents and set this to '/documents/<file>.pdf'. Until then visitors request it by email. */
   brochureUrl: '',
   /** Shown wherever admissions are announced. Update once a year. */
-  admissionSession: '2025–26',
+  admissionSession: '2027–2028',
 };

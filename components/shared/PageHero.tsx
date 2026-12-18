@@ -6,7 +6,7 @@ type Props = { title: string; intro?: string; parent?: NavLink };
 
 export default function PageHero({ title, intro, parent }: Props) {
   return (
-    <section className="bg-brand page-gutter pt-header pb-16 text-white">
+    <section className="page-hero bg-brand page-gutter pt-header pb-16 text-white">
       <Container className="page-intro">
         <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-gold">
           <Link href="/" className="tap -mx-1.5 px-1.5">Home</Link>

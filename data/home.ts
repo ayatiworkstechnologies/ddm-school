@@ -5,15 +5,9 @@ import { site } from '@/lib/site';
 export const notices: { text: string; href?: string; isNew?: boolean }[] = [
   { text: `Admissions open for academic session ${site.admissionSession} (Classes Nursery to XII)`, href: '/admissions', isNew: true },
   { text: 'CBSE Board Results 2025: 98.5% pass rate (12 students scored above 90%)', href: '/about-us/school-toppers', isNew: true },
-  { text: 'Annual Sports Day 2025: registrations open for all events', href: '/facilities/sports-and-athletics', isNew: true },
+  { text: 'Annual Sports Day 2025: registrations open for all events', href: '/facilities#sports', isNew: true },
   { text: 'Parent-Teacher Meeting (PTM) scheduled for Classes Nursery to XII' },
   { text: 'Inter-School Science & Innovation Exhibition 2025' },
-];
-
-export const articles = [
-  'Importance of Yoga and Mindfulness for School Children',
-  'Significance of Sports and Physical Education in School',
-  'Role of Personality Development in Shaping Young Minds',
 ];
 
 export const stats = [
@@ -39,7 +33,7 @@ export const programs = [
     title: 'Pre-primary wing',
     text: 'Joyful, activity-centered early education for Nursery, LKG & UKG. We foster natural curiosity, communicative fluency, and emotional confidence.',
     feature: 'Activity-based',
-    href: '/academics/ddm-kidzee-pre-school',
+    href: '/academics/ddm-kids-pre-school',
   },
   {
     stage: 'Primary',
@@ -79,7 +73,7 @@ export const programs = [
     title: 'Sports & holistic arts',
     text: 'Cricket, football, athletics, yoga, classical dance, choir music, art exhibitions, drama, debate tournaments, and Scout & Guide activities.',
     feature: 'Tournaments',
-    href: '/facilities/sports-and-athletics',
+    href: '/facilities#sports',
   },
 ];
 
@@ -123,11 +117,12 @@ export const testimonials = [
   },
 ];
 
+/** Classes offered in the inquiry forms, as listed on ddmgroup.in/admissions. */
 export const classOptions = [
-  'Nursery / LKG / UKG',
-  'Class I – V (Primary)',
-  'Class VI – VIII (Middle)',
-  'Class IX – X (Secondary)',
-  'Class XI – Science (PCM/PCB)',
-  'Class XI – Commerce',
+  'Pre-Primary (Nursery / KG)',
+  'Primary (Class I – V)',
+  'Middle School (Class VI – VIII)',
+  'Secondary (Class IX – X)',
+  'Senior Secondary Science (PCM / PCB)',
+  'Senior Secondary Commerce',
 ];

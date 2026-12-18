@@ -5,6 +5,7 @@ export const navigation: NavItem[] = [
   {
     label: 'About Us',
     href: '/about-us',
+    overview: false,
     children: [
       { label: 'About DDM School', href: '/about-us/about-ddm-school' },
       { label: 'Faculty & Staff', href: '/about-us/faculty-and-staff' },
@@ -17,23 +18,12 @@ export const navigation: NavItem[] = [
     href: '/academics',
     children: [
       { label: 'Curriculum Overview', href: '/academics/curriculum-overview' },
-      { label: 'DDM Kidzee Pre-School', href: '/academics/ddm-kidzee-pre-school' },
+      { label: 'DDM Kids Pre-School', href: '/academics/ddm-kids-pre-school' },
       { label: 'Assessment & Evaluation Calendar', href: '/academics/assessment-and-evaluation-calendar' },
     ],
   },
   { label: 'Public Mandatory Disclosure', href: '/mandatory-disclosure' },
-  {
-    label: 'Facilities',
-    href: '/facilities',
-    children: [
-      { label: 'Infrastructure Overview', href: '/facilities/infrastructure-overview' },
-      { label: 'Smart Classrooms', href: '/facilities/smart-classrooms' },
-      { label: 'Library & Resource Center', href: '/facilities/library-and-resource-center' },
-      { label: 'Science & Computer Labs', href: '/facilities/science-and-computer-labs' },
-      { label: 'Sports & Athletics', href: '/facilities/sports-and-athletics' },
-      { label: 'Safe Transport Fleet', href: '/facilities/safe-transport-fleet' },
-    ],
-  },
+  { label: 'Facilities', href: '/facilities' },
   { label: 'Admissions', href: '/admissions' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Blog', href: '/blog' },

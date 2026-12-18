@@ -27,7 +27,7 @@ export default function Navigation() {
               <Icon name="chevron" className="size-4 group-open:rotate-180" />
             </summary>
             <div className="absolute left-0 top-full z-30 min-w-64 border-t border-slate-200 bg-white p-2 font-normal text-brand shadow-xl">
-              {[{ label: `${item.label} overview`, href: item.href }, ...item.children].map((child) => (
+              {[...(item.overview === false ? [] : [{ label: `${item.label} overview`, href: item.href }]), ...item.children].map((child) => (
                 <Link key={child.href} href={child.href} className="block p-3 hover:bg-shirt">
                   {child.label}
                 </Link>

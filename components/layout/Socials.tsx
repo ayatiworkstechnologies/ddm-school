@@ -5,7 +5,7 @@ const socials: { icon: IconName; label: string; href: string }[] = [
   { icon: 'facebook', label: 'Facebook', href: site.socials.facebook },
   { icon: 'instagram', label: 'Instagram', href: site.socials.instagram },
   { icon: 'youtube', label: 'YouTube', href: site.socials.youtube },
-  { icon: 'twitter', label: 'Twitter', href: site.socials.twitter },
+  { icon: 'twitter', label: 'X (formerly Twitter)', href: site.socials.twitter },
 ];
 
 /** Round social icons. Each becomes a link once its URL is set in lib/site.ts. */

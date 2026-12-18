@@ -14,6 +14,8 @@
 
 /* Phones held sideways */
 @custom-variant short (@media (orientation: landscape) and (max-height: 31rem));
+/* Screens big enough for stacked, pinned sections (see StackCards) */
+@custom-variant stack (@media (min-width: 64rem) and (min-height: 46rem));
 
 /* Gives a small text link a 44px touch area without moving the text around it */
 @utility tap {
@@ -98,6 +100,29 @@
 }
 
 /* Faint dot texture behind white sections */
+/* Inner pages (any page with a PageHero): faint notebook squares at the left and right edges only,
+   fading out behind the text so reading stays easy. Differs from the home page dots. */
+main:has(.page-hero) {
+  position: relative;
+  isolation: isolate;
+  background-color: #fff;
+}
+main:has(.page-hero)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(19 25 79 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(19 25 79 / 0.07) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  /* Visible only in the side margins (the page-gutter), never behind content */
+  --edge: 1.5rem;
+  mask-image: linear-gradient(90deg, #000, transparent var(--edge), transparent calc(100% - var(--edge)), #000);
+  @variant wide { --edge: max(5rem, calc((100% - 90rem) / 2)); }
+}
+
 @utility dot-grid {
   background-image: radial-gradient(rgb(19 25 79 / 0.09) 1px, transparent 1px);
   background-size: 1rem 1rem;

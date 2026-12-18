@@ -9,8 +9,11 @@ const field =
   'mt-2 block w-full border border-white/50 bg-white/10 px-4 text-base text-white outline-none transition-colors hover:border-white focus:border-gold focus:bg-white/15 focus:ring-1 focus:ring-gold';
 const line = `${field} h-13`;
 
-/** No backend yet: opens the visitor's email app with the inquiry filled in. */
-export default function InquiryForm() {
+/**
+ * No backend yet: opens the visitor's email app with the inquiry filled in.
+ * `general` also takes questions that aren't about admission: the class becomes optional and the message required.
+ */
+export default function InquiryForm({ general = false }: { general?: boolean }) {
   const [opened, setOpened] = useState(false);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -20,11 +23,11 @@ export default function InquiryForm() {
       `Name: ${data.get('name')}`,
       `Mobile: ${data.get('mobile')}`,
       `Email: ${data.get('email') || 'Not given'}`,
-      `Class: ${data.get('class')}`,
+      `Class: ${data.get('class') || 'General query'}`,
       '',
       String(data.get('message') ?? ''),
     ].join('\r\n');
-    const subject = `Admission inquiry: ${data.get('class')}`;
+    const subject = data.get('class') ? `Admission inquiry: ${data.get('class')}` : 'General inquiry';
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
@@ -44,18 +47,18 @@ export default function InquiryForm() {
         <input name="email" type="email" autoComplete="email" className={line} />
       </label>
       <label>
-        Class seeking admission
+        {general ? 'Class seeking admission (if any)' : 'Class seeking admission'}
         <span className="relative block">
-          <select name="class" required defaultValue="" className={`${line} cursor-pointer appearance-none pr-12 [&>option]:bg-white [&>option]:text-brand`}>
-            <option value="" disabled>Select class</option>
+          <select name="class" required={!general} defaultValue="" className={`${line} cursor-pointer appearance-none pr-12 [&>option]:bg-white [&>option]:text-brand`}>
+            <option value="" disabled={!general}>{general ? 'General query / not applicable' : 'Select class'}</option>
             {classOptions.map((option) => <option key={option}>{option}</option>)}
           </select>
           <Icon name="chevron" className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-gold" />
         </span>
       </label>
       <label className="sm:col-span-2">
-        Your query (optional)
-        <textarea name="message" rows={4} className={`${field} resize-y py-3`} />
+        {general ? 'Your query' : 'Your query (optional)'}
+        <textarea name="message" rows={4} required={general} className={`${field} resize-y py-3`} />
       </label>
       <div className="sm:col-span-2">
         <button type="submit" className="btn btn-primary">Email your inquiry</button>

@@ -2,5 +2,20 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   // 90 is for the large home page banners, 75 for everything else
   images: { qualities: [75, 90] },
+  // There is no About Us overview page: send visitors to About DDM School
+  redirects: async () => [
+    { source: '/about-us', destination: '/about-us/about-ddm-school', permanent: false },
+    // The pre-school was renamed from DDM Kidzee to DDM Kids
+    { source: '/academics/ddm-kidzee-pre-school', destination: '/academics/ddm-kids-pre-school', permanent: true },
+    // Facilities is one page now: old sub-page addresses go to their section
+    ...Object.entries({
+      'infrastructure-overview': '',
+      'smart-classrooms': '#smart-classrooms',
+      'library-and-resource-center': '#library',
+      'science-and-computer-labs': '#science-lab',
+      'sports-and-athletics': '#sports',
+      'safe-transport-fleet': '#transport',
+    }).map(([page, section]) => ({ source: `/facilities/${page}`, destination: `/facilities${section}`, permanent: true })),
+  ],
 };
 export default config;

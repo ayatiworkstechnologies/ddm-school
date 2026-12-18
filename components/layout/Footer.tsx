@@ -2,11 +2,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { footerGroups, legalLinks } from '@/data/footer';
 import { site } from '@/lib/site';
+import Icon from '@/components/ui/Icon';
 import Socials from './Socials';
 import logo from '@/public/images/logo.png';
 import ayatiLogo from '@/public/images/ayati-logo-web-no-bg.png';
 
 const heading = 'mb-5 border-b-2 border-accent pb-4 text-lg font-bold text-white';
+
+/** Gold, lined up with the first line of text beside it */
+const contactIcon = 'mt-0.5 size-5 shrink-0 text-gold';
 
 export default function Footer() {
   return (
@@ -33,11 +37,27 @@ export default function Footer() {
         ))}
         <section>
           <h2 className={heading}>Campus Office</h2>
-          <p>{site.address}</p>
-          <a className="block break-all py-4" href={`mailto:${site.email}`}>{site.email}</a>
-          <a className="block py-2.5" href={site.phone.href}>{site.phone.label}</a>
-          <a className="-mt-2.5 mb-2.5 block py-2.5" href={site.phone2.href}>{site.phone2.label}</a>
-          <p>{site.hours}</p>
+          <ul className="space-y-4">
+            <li className="flex gap-3">
+              <Icon name="map" className={contactIcon} />
+              <span>{site.address}</span>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="mail" className={contactIcon} />
+              <a className="-my-2.5 block break-all py-2.5 hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="phone" className={contactIcon} />
+              <span className="-my-2.5">
+                <a className="block py-2.5 hover:text-white" href={site.phone.href}>{site.phone.label}</a>
+                <a className="block py-2.5 hover:text-white" href={site.phone2.href}>{site.phone2.label}</a>
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="clock" className={contactIcon} />
+              <span>{site.hours}</span>
+            </li>
+          </ul>
         </section>
       </div>
       <div className="mx-auto mt-10 flex max-w-7xl wide:max-w-none flex-wrap items-center gap-x-5 gap-y-6 border-t border-white/15 pt-6 text-sm">

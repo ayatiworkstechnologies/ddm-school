@@ -17,7 +17,7 @@ export const footerGroups: FooterGroup[] = [
     title: 'Academics & Campus',
     links: [
       { label: 'Academic Curriculum', href: '/academics/curriculum-overview' },
-      { label: 'DDM Kidzee Pre-School', href: '/academics/ddm-kidzee-pre-school' },
+      { label: 'DDM Kids Pre-School', href: '/academics/ddm-kids-pre-school' },
       { label: 'Campus Facilities & Labs', href: '/facilities' },
       { label: 'Admissions Guidelines', href: '/admissions' },
       { label: 'Campus Photo Gallery', href: '/gallery' },
