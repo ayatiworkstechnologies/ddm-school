@@ -41,7 +41,7 @@ export default function AboutDDMSchoolPage() {
             {/* The initials are red because they are the three red letters on the school crest */}
             <div>
               <p className="sr-only">{schoolWords.join(', ')}</p>
-              <p aria-hidden="true" className="display text-[22vw] leading-[0.86] lg:text-[min(10.5vw,11rem)] text-brand">
+              <p aria-hidden="true" className="school-words display whitespace-nowrap text-[22vw] leading-[0.86] lg:text-[min(10.5vw,11rem)] text-brand">
                 {schoolWords.map((part, index) => (
                   <span key={part} data-reveal="name" style={{ '--n': index } as React.CSSProperties} className="block">
                     <span className="text-accent">{part[0]}</span>

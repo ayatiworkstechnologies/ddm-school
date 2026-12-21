@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  // Development only: lets a phone on the same Wi-Fi open the dev server at this computer's address (live reload included)
+  allowedDevOrigins: ['192.168.29.96'],
   // 90 is for the large home page banners, 75 for everything else
   images: { qualities: [75, 90] },
   // There is no About Us overview page: send visitors to About DDM School

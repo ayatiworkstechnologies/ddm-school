@@ -52,7 +52,7 @@ export default function ClassStairs() {
               aria-label={fullName(name)}
               onClick={() => setActive(index)}
               style={{ '--i': index } as React.CSSProperties}
-              className={`display relative flex h-16 cursor-pointer items-center justify-center pt-1 text-2xl transition-colors lg:h-[calc(5rem+var(--i)*1.4rem)] lg:items-start lg:pt-4 ${
+              className={`class-step display relative flex h-16 cursor-pointer items-center justify-center pt-1 text-2xl transition-colors lg:h-[calc(5rem+var(--i)*1.4rem)] lg:items-start lg:pt-4 ${
                 name.length > 4 ? 'lg:max-xl:text-xl' : 'lg:text-3xl'
               } ${selected ? 'bg-accent text-white' : `${stageTones[stage]} hover:bg-gold hover:text-brand`}`}
             >

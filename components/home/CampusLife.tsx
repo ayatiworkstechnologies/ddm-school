@@ -13,7 +13,7 @@ export default function CampusLife() {
   return (
     <section className="dot-grid page-gutter py-16 md:py-24">
       <Container>
-        <SectionMarker letter="E" label="Campus life" />
+        <SectionMarker letter="F" label="Campus life" />
         <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
           <div className="flex flex-col justify-between gap-10">
             <div>

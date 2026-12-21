@@ -8,7 +8,7 @@ export default function Notices() {
   return (
     <section className="dot-grid page-gutter py-16 md:py-24">
       <Container>
-        <SectionMarker letter="H" label="News" />
+        <SectionMarker letter="I" label="News" />
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr] lg:gap-20">
         <div>
           <h2 data-reveal="title" className="display text-5xl">Latest notices</h2>

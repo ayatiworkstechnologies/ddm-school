@@ -70,30 +70,30 @@ export default function Hero() {
           className={`hero-photo -z-30 ${fade} ${position} ${index === current ? '' : 'opacity-0'}`}
         />
       ))}
-      {/* Soft neutral shadow behind the headline only: top on phones, lower left on wider screens */}
-      <div className="absolute inset-0 -z-20 bg-linear-to-b from-black/65 to-transparent to-45% sm:bg-radial-[ellipse_75%_95%_at_0%_100%] sm:from-black/75 sm:via-black/45 sm:via-45% sm:to-transparent sm:to-100% max-sm:short:bg-linear-to-t max-sm:short:to-90%" />
-      <div className={`${gutter} pointer-events-none absolute inset-x-0 top-32 -z-10 sm:bottom-24 sm:top-auto lg:bottom-28 short:bottom-18 short:top-auto`}>
-        <h1 className="sr-only">{site.name}, Korba: excellence in education since 2001</h1>
-        <div className="@container grid">
-          {slides.map(({ label, line: [start, end] }, index) => (
-            // Phones: the classroom headline is indented to clear the raised arm
-            <p
-              key={label}
-              aria-hidden={index !== current}
-              className={`display col-start-1 row-start-1 whitespace-nowrap text-[21cqi] leading-[0.9] sm:text-[9cqi] short:text-[8.5cqi] ${
-                index === current ? 'hero-headline' : 'opacity-0'
-              } ${label === 'Classroom' ? 'max-sm:pl-[17cqi] short:pl-0' : ''}`}
-            >
-              <span className="sr-only">{start} {end}</span>
-              <span aria-hidden="true">
-                <span className="block">{letters(start, 0)}</span>
-                <span className="block">{letters(end, start.length)}</span>
-              </span>
-            </p>
-          ))}
-        </div>
-      </div>
+      {/* Soft neutral shadow behind the headline only: bottom on phones, lower left on wider screens */}
+      <div className="absolute inset-0 -z-20 bg-linear-to-t from-black/75 via-black/35 via-40% to-transparent to-70% sm:bg-radial-[ellipse_75%_95%_at_0%_100%] sm:from-black/75 sm:via-black/45 sm:via-45% sm:to-transparent sm:to-100% max-sm:short:bg-linear-to-t max-sm:short:to-90%" />
       <div className={`${gutter} absolute inset-x-0 bottom-4 flex flex-col-reverse gap-2 sm:bottom-8 sm:flex-row sm:items-end sm:justify-between lg:bottom-10 short:bottom-4 short:flex-row short:items-end short:justify-between`}>
+        {/* Phones: the headline sits just above the notices. From tablets up it is pinned to the lower left. */}
+        <div className="pointer-events-none -z-10 order-last mb-3 sm:absolute sm:inset-x-0 sm:bottom-16 sm:mb-0 sm:page-gutter sm:wide:px-[5.55vw] lg:bottom-18 short:absolute short:inset-x-0 short:bottom-14 short:mb-0 short:page-gutter">
+          <h1 className="sr-only">{site.name}, Korba: excellence in education since 2001</h1>
+          <div className="@container grid">
+            {slides.map(({ label, line: [start, end] }, index) => (
+              <p
+                key={label}
+                aria-hidden={index !== current}
+                className={`display col-start-1 row-start-1 whitespace-nowrap text-[21cqi] leading-[0.9] sm:text-[9cqi] short:text-[8.5cqi] ${
+                  index === current ? 'hero-headline' : 'opacity-0'
+                }`}
+              >
+                <span className="sr-only">{start} {end}</span>
+                <span aria-hidden="true">
+                  <span className="block">{letters(start, 0)}</span>
+                  <span className="block">{letters(end, start.length)}</span>
+                </span>
+              </p>
+            ))}
+          </div>
+        </div>
         <div role="group" aria-label="Banner photos" className="flex items-center drop-shadow-[0_1px_2px_rgb(0_0_0/0.7)] max-sm:justify-center sm:-ml-2 short:-ml-2">
           {slides.map(({ label }, index) => (
             <button

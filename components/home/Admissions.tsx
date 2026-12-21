@@ -8,7 +8,7 @@ export default function Admissions() {
   return (
     <section className="bg-shirt page-gutter py-16 md:py-24">
       <Container>
-        <SectionMarker letter="I" label="Admissions" />
+        <SectionMarker letter="J" label="Admissions" />
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <SectionHeading>Admissions now open for Nursery to Class XII</SectionHeading>

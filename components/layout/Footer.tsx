@@ -4,7 +4,7 @@ import { footerGroups, legalLinks } from '@/data/footer';
 import { site } from '@/lib/site';
 import Icon from '@/components/ui/Icon';
 import Socials from './Socials';
-import logo from '@/public/images/logo.png';
+import logo from '@/public/images/logo-white.png';
 import ayatiLogo from '@/public/images/ayati-logo-web-no-bg.png';
 
 const heading = 'mb-5 border-b-2 border-accent pb-4 text-lg font-bold text-white';
@@ -18,7 +18,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl wide:max-w-none gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.35fr] lg:gap-8 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
         <section className="sm:max-xl:col-span-full">
           <Link href="/" className="flex items-center gap-3 text-white">
-            <Image src={logo} alt="" sizes="64px" className="size-16 rounded-full bg-white p-1" />
+            <Image src={logo} alt="" sizes="64px" className="size-16" />
             <span>
               <span className="display block text-3xl">{site.name}</span>
               <span className="block text-sm text-gold">{site.tagline}</span>

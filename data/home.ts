@@ -99,6 +99,7 @@ export const albums = [
   'Central library and resource center',
 ];
 
+/** Parent and alumni feedback. Add a new { quote, name, role } here and it joins the home page slider (the About page also shows the ones whose role starts with "Parent"). */
 export const testimonials = [
   {
     quote: 'Both of my children have studied at D.D.M Public School from primary up to Class XII. The teachers are exceptionally devoted, kind, and focused on holistic personality growth.',

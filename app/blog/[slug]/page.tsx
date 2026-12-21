@@ -48,7 +48,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <section className="page-gutter py-12 md:py-20">
         <Container className="article-read grid gap-x-14 lg:grid-cols-[17rem_1fr]">
-          <nav aria-label="In this article" className="sticky top-36 self-start max-lg:hidden">
+          <nav aria-label="In this article" className="sticky top-40 self-start max-lg:hidden">
             <p className="font-semibold text-brand">In this article</p>
             <div className="relative mt-3 pl-5">
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-slate-200" />

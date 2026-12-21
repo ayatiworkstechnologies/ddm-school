@@ -95,8 +95,8 @@
 
 /* Top padding for banners that sit under the header bar */
 @utility pt-header {
-  padding-top: 9.5rem;
-  @variant lg { padding-top: 11.5rem; }
+  padding-top: 11rem;
+  @variant lg { padding-top: 13rem; }
 }
 
 /* Faint dot texture behind white sections */
@@ -136,7 +136,7 @@ main:has(.page-hero)::before {
 }
 
 /* Keep linked and focused content clear of the sticky header */
-html { scroll-padding-top: 6.5rem; }
+html { scroll-padding-top: 8rem; }
 body { color: #171a30; background: #fff; }
 a, button, summary { outline-offset: 5px; }
 
@@ -219,6 +219,20 @@ a, button, summary { outline-offset: 5px; }
 
   /* Curriculum page: the steps from Nursery to Class XII rise one after another */
   .stairs[data-state='in'] > * { animation-duration: 600ms; animation-delay: calc(var(--i) * 70ms) !important; }
+
+  /* Home page toppers: each portrait is unveiled from below, left to right, then its mark counts up
+     (data-count) while a gold line fills to that percentage. Slides further along play as they arrive. */
+  .home-toppers .carousel-track {
+    > li { --d: calc(min(var(--i, 0), 5) * 120ms); }
+    &[data-state='in'] > li {
+      animation: none !important;
+      .topper-photo { animation: reveal-photo 1000ms var(--ease) var(--d) backwards; }
+      .topper-photo img { animation: photo-settle 1800ms var(--ease) var(--d) backwards; }
+      .topper-bar > span { transform-origin: left; animation: bar-fill 1400ms var(--ease) calc(var(--d) + 300ms) backwards; }
+      > p:last-child { animation: reveal-rise 600ms var(--ease) calc(var(--d) + 350ms) backwards; }
+    }
+  }
+  @keyframes bar-fill { from { scale: 0 1; } }
 
   /* DDM Kids page: toy blocks drop onto the pile one by one, with a small bounce */
   [data-state='in'][data-reveal='drop'] > * {
@@ -343,4 +357,121 @@ a, button, summary { outline-offset: 5px; }
   /* Buttons press in under the finger */
   .btn, main button { transition: background-color 200ms, color 200ms, scale 150ms; }
   .btn:active, main button:active:not(:disabled) { scale: 0.95; }
+}
+
+/* ------------------------------------------------------------------
+   Home page: soft colours (trial, 21 Dec 2026)
+   Calmer colour on the home page only: white and light grey sections, one deep navy band,
+   colour kept to small touches. Applies inside <div class="home-soft"> in app/page.tsx;
+   remove that wrapper to switch it off (see design-backups/home-2026-12-21-before-soft-colours).
+   Unlayered on purpose, so these rules win over the Tailwind utilities they adjust.
+   Sections by order: 1 Hero, 2 About, 3 Growing, 4 Programs, 5 Why DDM, 6 Campus life,
+   7 Testimonials, 8 Admissions banner, 9 Notices, 10 Admissions.
+   ------------------------------------------------------------------ */
+.home-soft {
+  --soft-grey: #f3f4f6;
+  --soft-line: #e3e5ea;
+
+  /* Sections keep the white background with the dot pattern, as in the original design */
+
+  /* Why DDM: one deep navy band, figures in white rather than gold */
+  & > section.bg-brand:not(:first-of-type) { background-color: var(--color-brand-deep); }
+  & > section.bg-brand dd.text-gold { color: #fff; }
+
+  /* Programs: three quiet grey cards instead of red, navy and blue */
+  & .carousel-track > li:is(.bg-accent, .bg-brand, .bg-shirt) {
+    background-color: var(--soft-grey);
+    color: var(--color-brand);
+  }
+
+  /* Testimonials: light grey cards on the white dotted background */
+  & > section:has([aria-label="What parents and alumni say"]) figure.bg-shirt { background-color: var(--soft-grey); }
+
+  /* Admissions: white, keeping the navy inquiry form */
+  & > section.bg-shirt { background-color: #fff; border-top: 1px solid var(--soft-line); }
+
+  /* Minimal red: the header's Apply Now is the one red button; red is otherwise only small accents ("New" labels, list bullets).
+     Buttons here are navy, or white on dark backgrounds */
+  & .btn-primary { background-color: var(--color-brand); }
+  & .btn-primary:hover { background-color: var(--color-brand-deep); }
+  & :is(section:first-of-type, .bg-brand) .btn-primary { background-color: #fff; color: var(--color-brand); }
+  & :is(section:first-of-type, .bg-brand) .btn-primary:hover { background-color: var(--color-shirt); }
+  & .glass.hover\:bg-accent:hover { background-color: var(--color-brand); }
+
+  /* Banner headline: smaller and still. No typing or cursor; it fades gently when the photo changes */
+  & > section:first-of-type p.display {
+    font-size: 11cqi;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    transition: opacity 800ms ease;
+    @media (width >= 40rem) { font-size: 4.6cqi; }
+  }
+  & .hero-headline .type-letter { animation: none; }
+  & .hero-headline .type-letter::after { display: none; }
+
+  /* Big figures in navy rather than red */
+  & > section:is(:nth-of-type(2), :last-of-type) .text-accent:is(.display, dd) { color: var(--color-brand); }
+}
+
+/* ------------------------------------------------------------------
+   Fonts: Jost + Cormorant Garamond (trial, 21 Dec 2026)
+   Text in Jost, headings in an elegant serif, in the style of ehws.edu.in.
+   On while <html> has the class "type-serif" (app/layout.tsx); remove the class to go back.
+   Headings keep their sizes in the code: the serif's capitals are scaled to about the
+   width League Gothic took, so nothing needs new sizes and long words still fit.
+   ------------------------------------------------------------------ */
+html.type-serif {
+  --font-sans: var(--font-jost), Arial, Helvetica, sans-serif;
+
+  & .display {
+    font-family: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-size-adjust: cap-height 0.43;
+    font-variant-numeric: lining-nums;
+  }
+  /* "Discipline, Dedication, Merit" on About: the serif is wider, so the words are set a little smaller to stay on one line each */
+  & .school-words { font-size-adjust: cap-height 0.3; }
+  /* Program cards on the home page: the class names ("Nursery–UKG") are sized to the card, so the wider serif always fits */
+  & .carousel-track > li:has(> div > p.display) { container-type: inline-size; }
+  & .carousel-track > li > div > p.display { font-size: 19cqi; }
+  /* Class steps on Curriculum overview: "Nursery" needs a little less size to fit its step on phones */
+  & .class-step { font-size-adjust: cap-height 0.36; }
+  /* The school name beside the logo: a little smaller, so the menu keeps its room */
+  & header .display { font-size-adjust: cap-height 0.36; letter-spacing: 0.01em; }
+}
+
+/* ------------------------------------------------------------------
+   Header: see-through at the top (21 Dec 2026)
+   Over the banner the bar has no background, only white text; once scrolled it sits on a full-width navy band.
+   With `clearAtTop` false in components/layout/HeaderBar.tsx, the navy band shows all the time.
+   ------------------------------------------------------------------ */
+[data-bar] { transition: background-color 300ms, color 300ms, box-shadow 300ms, text-shadow 300ms; }
+[data-bar] :is(.logo-colour, .logo-white) { transition: opacity 300ms; }
+header > .page-gutter { transition: background-color 300ms; }
+
+/* The bar has white text and the white crest in both states: clear over the banner, then on a navy band once it sticks */
+[data-bar] {
+  background-color: transparent;
+  box-shadow: none;
+  color: #fff;
+
+  & .logo-colour { opacity: 0; }
+  & .logo-white { opacity: 1; }
+  /* Tagline and the current page in gold instead of red; hover in gold too. Drop-down panels and the phone menu stay as they are */
+  & .text-accent:not(dialog *, details > div *) { color: var(--color-gold); }
+  & :is(a, summary, button):not(.btn, dialog *, details > div *):hover { color: var(--color-gold); }
+}
+/* Over the banner: no background and no text shadow; the shade at the top of the banner photos keeps the menu readable */
+/* Once the page scrolls and the bar sticks: a deep navy band from edge to edge, like ehws.edu.in */
+header:has([data-bar]:not([data-clear])) > .page-gutter { background-color: var(--color-brand-deep); }
+/* With the bar clear, banner photos get a soft shade at the top so the menu reads on bright photos */
+:is(main > section.isolate:first-child, .home-soft > section:first-of-type)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 16rem;
+  background: linear-gradient(rgb(8 13 50 / 0.6), transparent);
+  pointer-events: none;
 }
