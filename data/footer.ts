@@ -1,4 +1,5 @@
 import { menuLinks, navigation } from '@/data/navigation';
+import { site } from '@/lib/site';
 import type { FooterGroup, NavLink } from '@/types';
 
 /**
@@ -13,5 +14,5 @@ export const footerGroups: FooterGroup[] = [
 export const legalLinks: NavLink[] = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms & Conditions', href: '/terms-and-conditions' },
-  { label: 'Staff Portal', href: '/staff-portal' },
+  { label: 'Staff Portal', href: site.staffPortalUrl },
 ];

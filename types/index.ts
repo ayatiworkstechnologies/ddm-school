@@ -9,10 +9,11 @@ export type BlogPost = {
   category: 'Academics' | 'Parenting' | 'Wellbeing' | 'Sports';
   /** ISO date, e.g. 2026-12-10 */
   date: string;
-  readMinutes: number;
   image: import('next/image').StaticImageData;
   alt: string;
-  /** Shown large at the top of the blog page */
+  /** Banner photo when `image` is too small or shows one student up close; Tailwind object-position class in `position` */
+  banner?: { src: import('next/image').StaticImageData; alt: string; position?: string };
+  /** Opens the blog page; without one, the newest article does */
   featured?: boolean;
   /** Paragraphs; a string starting with "## " is a subheading */
   body: string[];

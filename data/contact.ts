@@ -12,31 +12,73 @@ export const campusVisit = [
   { label: 'Admission kit', value: 'Collect the printed prospectus and syllabus booklet from the school office' },
 ];
 
-export const departments = [
-  { name: 'Admissions coordinator', purpose: 'New registrations and entrance counselling', contact: 'phone' },
-  { name: 'Transport & bus fleet', purpose: 'Route allocation and bus stop queries', contact: 'Through the campus desk' },
-  { name: 'Examination & CBSE cell', purpose: 'Board records, migration certificates and verification', contact: 'email' },
-] as const;
+/** Office hours in India time, used to show whether the office is open right now. Keep in step with site.hours. */
+export const officeHours = { days: [1, 2, 3, 4, 5, 6], open: 7 * 60 + 30, close: 14 * 60 + 30 };
 
-export const faqs = [
+export type HelpTopic = {
+  name: string;
+  answer: string;
+  /** Who deals with it */
+  desk: string;
+  /** How to reach that desk: call the helpline, email the school, or write with the form on this page */
+  reach: 'phone' | 'email' | 'form';
+  /** Subject line when the visitor emails */
+  subject: string;
+  link?: { label: string; href: string };
+};
+
+/** "What is it about?" on the contact page: each reason for getting in touch, and who answers it */
+export const helpTopics: HelpTopic[] = [
   {
-    question: 'When do admissions open?',
-    answer:
-      'Admissions for Pre-Primary (Nursery, LKG, UKG) and Classes I to IX and XI usually open in January each year. You can send an inquiry from this page or collect the registration form from the school campus.',
+    name: 'Admission',
+    answer: 'Ask about seats, registration and entrance counselling for your child. The steps, documents and fees are on the Admissions page.',
+    desk: 'Admissions coordinator',
+    reach: 'phone',
+    subject: 'Admission inquiry',
+    link: { label: 'See how to apply', href: '/admissions' },
   },
   {
-    question: 'What documents are needed for admission?',
-    answer:
-      'The student’s birth certificate (municipal copy), Transfer Certificate (TC) from the previous school, previous class report card, Aadhaar cards of the student and parents, and passport-size photographs. The full list is on the Admissions page.',
+    name: 'Visiting the school',
+    answer: 'Campus walkthroughs are on Monday to Friday, 9:00 AM – 1:00 PM. Call before you come so we can expect you.',
+    desk: 'Front desk',
+    reach: 'phone',
+    subject: 'Campus visit',
   },
   {
-    question: 'Does the school bus cover my area?',
-    answer:
-      'The school runs a GPS-enabled bus fleet covering the major colonies, townships and residential areas of Korba, with experienced drivers and female attendants. Ask the campus desk about the route nearest you.',
+    name: 'Meeting a teacher or the Principal',
+    answer: 'Meet class teachers on Parent–Teacher Meeting days, or between 11:30 AM and 1:30 PM with an appointment. Meetings with the Principal are by prior appointment at the front desk.',
+    desk: 'Front desk',
+    reach: 'phone',
+    subject: 'Request for an appointment',
   },
   {
-    question: 'How can parents meet the Principal or class teachers?',
-    answer:
-      'On Parent–Teacher Meeting (PTM) days, or during visiting hours between 11:30 AM and 1:30 PM with a prior appointment made at the reception desk.',
+    name: 'School bus',
+    answer: 'School buses cover the major colonies, townships and residential areas of Korba. Ask which route and stop is nearest to your home.',
+    desk: 'Transport desk, through the front desk',
+    reach: 'phone',
+    subject: 'School bus route',
+    link: { label: 'About school transport', href: '/facilities' },
+  },
+  {
+    name: 'Fees',
+    answer: 'The fee for each class is published on the Mandatory Disclosure page. For anything else about fees, contact the school office.',
+    desk: 'School office',
+    reach: 'phone',
+    subject: 'Fee query',
+    link: { label: 'Find the fee for a class', href: '/mandatory-disclosure#fees-results' },
+  },
+  {
+    name: 'Board records and certificates',
+    answer: 'Email the cell for Board records, migration certificates and verification. Include the student’s name, class and year.',
+    desk: 'Examination & CBSE cell',
+    reach: 'email',
+    subject: 'Board records and certificates',
+  },
+  {
+    name: 'Something else',
+    answer: 'Write to us with the form below, and the school office will pass your message to the right person.',
+    desk: 'School office',
+    reach: 'form',
+    subject: 'General inquiry',
   },
 ];

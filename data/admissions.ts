@@ -1,26 +1,35 @@
 /** Admission procedure and policies, worded as on ddmgroup.in/admissions. Change only with the school's approval. */
 export const admissionSteps = [
   {
-    title: 'Registration & application form',
-    text: 'Collect the prospectus and admission form from the school desk or submit an online inquiry. Registration does not guarantee admission.',
+    title: 'Knock: ask and register',
+    text: 'Send an inquiry from this page, or collect the prospectus and admission form from the school desk.',
+    points: ['Registration does not guarantee admission.'],
   },
   {
-    title: 'Interaction or assessment',
-    text: 'For pre-primary, an informal interaction with the child and parents. For Class I onwards, an age-appropriate proficiency assessment in English and Mathematics.',
+    title: 'Step in: meet us',
+    text: 'We get to know your child in the way that suits their age.',
+    points: [
+      'Pre-primary: a friendly, informal talk with the child and parents.',
+      'Class I and above: a short assessment in English and Mathematics.',
+    ],
   },
   {
-    title: 'Document verification & fee confirmation',
-    text: 'On selection, submit the original Transfer Certificate (TC), a copy of the birth certificate and Aadhaar card, and deposit the admission fee within 5 working days.',
+    title: 'Welcome: confirm the seat',
+    text: 'Once your child is selected, finish these within 5 working days.',
+    points: [
+      'Submit the original Transfer Certificate, with copies of the birth certificate and Aadhaar card.',
+      'Pay the admission fee.',
+    ],
   },
 ];
 
 export const admissionDocuments = [
-  'Birth certificate (municipal copy)',
-  'Transfer Certificate (TC), counter-signed',
-  'Report card from the previous school',
-  '4 passport-size photos of the student',
-  '2 passport-size photos of the parents',
-  'Aadhaar cards of the child and parents',
+  { name: 'Birth certificate', note: 'Municipal copy' },
+  { name: 'Transfer Certificate (TC)', note: 'Counter-signed, from the previous school' },
+  { name: 'Report card', note: 'From the previous school' },
+  { name: '4 photos of the student', note: 'Passport size' },
+  { name: '2 photos of the parents', note: 'Passport size' },
+  { name: 'Aadhaar cards', note: 'Of the child and parents' },
 ];
 
 export const admissionPolicies = [

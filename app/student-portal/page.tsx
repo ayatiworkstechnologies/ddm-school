@@ -1,16 +1,7 @@
-import type { Metadata } from 'next';
-import SamplePage from '@/components/shared/SamplePage';
+import { redirect } from 'next/navigation';
+import { site } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Student Portal' };
-
+/** The portal is on the school's other website: old links to this address go straight to its login page. */
 export default function StudentPortalPage() {
-  return (
-    <SamplePage
-      title="Student Portal"
-      intro="Portal integration pending: the school must provide its existing login URL."
-      sections={[
-        'Portal login',
-      ]}
-    />
-  );
+  redirect(site.studentPortalUrl);
 }

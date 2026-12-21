@@ -10,28 +10,57 @@ export const generalInfo = [
   { label: 'Principal', value: 'Ashok Kumar Dogra, M.Phil (Chemistry), M.Ed (Education)' },
   { label: 'Official email', value: 'principal@ddmgroup.in', href: 'mailto:principal@ddmgroup.in' },
   // Only the first number is complete; the other two are one digit short on the source page
-  { label: 'Phone', value: '+91 9109138010, +91 910938011, +91 910938012' },
+  { label: 'Phone', value: '+91\u00a09109138010, +91\u00a0910938011, +91\u00a0910938012' },
 ];
 
 const dir = '/documents/disclosure';
 
-export const documents = [
-  { title: 'Affiliation / upgradation letter & recent extensions', href: `${dir}/affiliation.pdf`, size: '730 KB' },
-  { title: 'Society / trust / company registration & renewal certificate', href: `${dir}/society-registration.pdf`, size: '470 KB' },
-  { title: 'Recognition certificate under RTE Act, 2009 & its renewal', href: `${dir}/recognition-rte.pdf`, size: '375 KB' },
-  { title: 'Building safety certificate as per National Building Code', href: `${dir}/building-safety.pdf`, size: '640 KB' },
-  { title: 'Total built-up area certificate (by licensed architect)', href: `${dir}/built-up-area.pdf`, size: '355 KB' },
-  { title: 'Fire safety certificate & acknowledgement', href: `${dir}/fire-safety.pdf`, size: '260 KB' },
-  { title: 'Certified land certificate of school campus', href: `${dir}/land-certificate.pdf`, size: '1.2 MB' },
-  { title: 'Water testing report', href: `${dir}/water-testing-report.pdf`, size: '2.2 MB' },
-  { title: 'Water and sanitary certificate', href: `${dir}/water-sanitary.pdf`, size: '440 KB' },
-  { title: 'Details of six months’ staff salary disbursement', href: `${dir}/staff-salary-six-months.pdf`, size: '11.6 MB' },
-  { title: 'Annual academic calendar 2026–27', href: '/documents/assessment-evaluation-calendar-2026-27.pdf', size: '505 KB' },
-  { title: 'Fee structure 2026–27', href: `${dir}/fee-structure-2026-27.pdf`, size: '1.7 MB' },
-  { title: 'Board results, last three years', href: `${dir}/results-last-3-years.pdf`, size: '250 KB' },
-  { title: 'Parent Teacher Association (PTA) 2026–27', href: `${dir}/pta-2026-27.pdf`, size: '615 KB' },
-  { title: 'School Management Committee (SMC) 2026–27', href: `${dir}/smc-2026-27.pdf`, size: '545 KB' },
+/** The 15 documents, sorted by the question each one answers */
+export const documentGroups = [
+  {
+    question: 'Is the school recognised?',
+    documents: [
+      { title: 'Affiliation / upgradation letter & recent extensions', href: `${dir}/affiliation.pdf`, size: '730 KB' },
+      { title: 'Society / trust / company registration & renewal certificate', href: `${dir}/society-registration.pdf`, size: '470 KB' },
+      { title: 'Recognition certificate under RTE Act, 2009 & its renewal', href: `${dir}/recognition-rte.pdf`, size: '375 KB' },
+    ],
+  },
+  {
+    question: 'Is the building safe?',
+    documents: [
+      { title: 'Building safety certificate as per National Building Code', href: `${dir}/building-safety.pdf`, size: '640 KB' },
+      { title: 'Fire safety certificate & acknowledgement', href: `${dir}/fire-safety.pdf`, size: '260 KB' },
+      { title: 'Total built-up area certificate (by licensed architect)', href: `${dir}/built-up-area.pdf`, size: '355 KB' },
+      { title: 'Certified land certificate of school campus', href: `${dir}/land-certificate.pdf`, size: '1.2 MB' },
+    ],
+  },
+  {
+    question: 'Is the water clean?',
+    documents: [
+      { title: 'Water testing report', href: `${dir}/water-testing-report.pdf`, size: '2.2 MB' },
+      { title: 'Water and sanitary certificate', href: `${dir}/water-sanitary.pdf`, size: '440 KB' },
+    ],
+  },
+  {
+    question: 'How is the school run?',
+    documents: [
+      { title: 'School Management Committee (SMC) 2026–27', href: `${dir}/smc-2026-27.pdf`, size: '545 KB' },
+      { title: 'Parent Teacher Association (PTA) 2026–27', href: `${dir}/pta-2026-27.pdf`, size: '615 KB' },
+      { title: 'Details of six months’ staff salary disbursement', href: `${dir}/staff-salary-six-months.pdf`, size: '11.6 MB' },
+    ],
+  },
+  {
+    question: 'Fees, results and calendar',
+    documents: [
+      { title: 'Fee structure 2026–27', href: `${dir}/fee-structure-2026-27.pdf`, size: '1.7 MB' },
+      { title: 'Board results, last three years', href: `${dir}/results-last-3-years.pdf`, size: '250 KB' },
+      { title: 'Annual academic calendar 2026–27', href: '/documents/assessment-evaluation-calendar-2026-27.pdf', size: '505 KB' },
+    ],
+  },
 ];
+
+export const affiliationCertificate = `${dir}/affiliation.pdf`;
+export const feeNotice = `${dir}/fee-structure-2026-27.pdf`;
 
 /** Fees for 2026–27 in rupees. Tuition is paid in four equal instalments. */
 export const feeDueDates = ['24 April', '10 July', '10 October', '10 January'];
@@ -66,8 +95,15 @@ export const infrastructure = [
   { label: 'Barrier-free (CWSN) access', value: 'Yes, with ramps and railings' },
 ];
 
+/** 42 teachers in all, not counting the Principal */
+export const teacherLevels = [
+  { level: 'PGT', name: 'Postgraduate teachers', count: 14 },
+  { level: 'TGT', name: 'Trained graduate teachers', count: 18 },
+  { level: 'PRT', name: 'Primary teachers', count: 10 },
+];
+
 export const staff = [
-  { label: 'Total teachers', value: '42 (Principal 1, PGT 14, TGT 18, PRT 10)' },
+  { label: 'Principal', value: '1' },
   { label: 'Teacher–section ratio', value: '1.5 : 1' },
   { label: 'Special educator', value: '1 trained special educator' },
   { label: 'Counsellor & wellness teacher', value: '1 certified wellness counsellor' },

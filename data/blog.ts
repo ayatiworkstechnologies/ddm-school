@@ -1,5 +1,6 @@
 import type { BlogPost } from '@/types';
 import assembly from '@/public/images/assembly.jpg';
+import libraryStudy from '@/public/images/DDM-70-scaled.jpg';
 import classroom from '@/public/images/classroom.jpg';
 import smartClassroom from '@/public/images/facilities/smart-classroom.jpg';
 import transport from '@/public/images/facilities/transport.jpg';
@@ -23,9 +24,9 @@ export const posts: BlogPost[] = [
     excerpt: 'A steady routine, regular revision and enough sleep do more for Board results than last-minute cramming.',
     category: 'Academics',
     date: '2026-12-10',
-    readMinutes: 6,
     image: classroom,
-    alt: 'Students writing at their desks in a classroom',
+    alt: 'Students raising their hands in a classroom',
+    banner: { src: libraryStudy, alt: 'Senior students studying at a long table in the school library' },
     featured: true,
     body: [
       'Board examinations are an important milestone, but they do not have to be a season of panic. Students who prepare steadily through the year usually walk into the exam hall calmer and better prepared than those who leave everything to the last few weeks.',
@@ -45,7 +46,6 @@ export const posts: BlogPost[] = [
     excerpt: 'A few minutes of breathing and stillness each day can help children focus better and handle pressure calmly.',
     category: 'Wellbeing',
     date: '2026-12-03',
-    readMinutes: 5,
     image: assembly,
     alt: 'Students with folded hands and closed eyes at morning assembly',
     body: [
@@ -64,7 +64,6 @@ export const posts: BlogPost[] = [
     excerpt: 'Children who read for pleasure grow stronger in every subject. Here is how families can make reading part of everyday life.',
     category: 'Parenting',
     date: '2026-11-26',
-    readMinutes: 5,
     image: library,
     alt: 'Students reading at a long table in front of library shelves',
     body: [
@@ -83,9 +82,9 @@ export const posts: BlogPost[] = [
     excerpt: 'Sport teaches teamwork, resilience and discipline, lessons that carry straight back into the classroom.',
     category: 'Sports',
     date: '2026-11-19',
-    readMinutes: 4,
     image: sports,
     alt: 'A student in mid-throw on the school ground while classmates watch',
+    banner: { src: schoolBuilding, alt: 'The D.D.M Public School building' },
     body: [
       'Physical education is far more than a break from lessons. Regular exercise strengthens the body, improves mood and sleep, and helps children concentrate when they return to class.',
       '## Teamwork and leadership',
@@ -102,7 +101,6 @@ export const posts: BlogPost[] = [
     excerpt: 'Experiments turn formulas into experiences. Lab work helps students understand, remember and question.',
     category: 'Academics',
     date: '2026-11-12',
-    readMinutes: 4,
     image: scienceLab,
     alt: 'Senior students measuring liquids together at a chemistry lab bench',
     body: [
@@ -119,9 +117,9 @@ export const posts: BlogPost[] = [
     excerpt: 'Technology is a powerful learning tool. A few simple family rules keep it helpful rather than distracting.',
     category: 'Parenting',
     date: '2026-11-05',
-    readMinutes: 5,
     image: smartClassroom,
     alt: 'A teacher explaining algebra terms on an interactive smart board',
+    banner: { src: library, alt: 'Students reading at a long table in front of library shelves' },
     body: [
       'Smart boards, educational videos and online practice can make difficult topics easier to understand. At the same time, too much unstructured screen time can affect sleep, attention and physical activity.',
       '## Set clear routines',
@@ -138,9 +136,9 @@ export const posts: BlogPost[] = [
     excerpt: 'Confidence, communication and empathy grow through everyday opportunities to speak, lead and work with others.',
     category: 'Wellbeing',
     date: '2026-10-29',
-    readMinutes: 4,
     image: houseTeams,
     alt: 'Students seated in their house teams behind house banners',
+    banner: { src: assembly, alt: 'Students with folded hands and closed eyes at morning assembly' },
     body: [
       'Academic knowledge is only part of a good education. Children also need confidence, clear communication and the ability to work with others, qualities that grow with practice.',
       '## Opportunities to speak up',
@@ -155,7 +153,6 @@ export const posts: BlogPost[] = [
     excerpt: 'A little preparation at home helps young children start school feeling safe, curious and excited.',
     category: 'Parenting',
     date: '2026-10-22',
-    readMinutes: 4,
     image: schoolBuilding,
     alt: 'The D.D.M Public School building',
     body: [
@@ -174,9 +171,9 @@ export const posts: BlogPost[] = [
     excerpt: 'Simple habits at the bus stop and on board keep every journey to and from school safe.',
     category: 'Parenting',
     date: '2026-10-15',
-    readMinutes: 3,
     image: transport,
     alt: 'Yellow school buses lined up with their drivers',
+    banner: { src: schoolBuilding, alt: 'The D.D.M Public School building' },
     body: [
       'Safe school travel is a shared responsibility between the school, drivers, attendants, parents and children themselves.',
       '## At the bus stop',
@@ -190,6 +187,12 @@ export const posts: BlogPost[] = [
 ];
 
 export const postsByDate = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+
+/** Subheadings of an article, used as its contents list */
+export const headings = (post: BlogPost) => post.body.filter((block) => block.startsWith('## ')).map((block) => block.slice(3));
+
+/** Worked out from the text itself, at 200 words a minute */
+export const readingMinutes = (post: BlogPost) => Math.max(1, Math.ceil(post.body.join(' ').split(/\s+/).length / 200));
 
 export function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });

@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PostCard from '@/components/blog/PostCard';
-import { CategoryChip, PostMeta } from '@/components/blog/PostMeta';
-import PageSection from '@/components/shared/PageSection';
-import Icon from '@/components/ui/Icon';
-import { posts, postsByDate } from '@/data/blog';
+import { PostMeta } from '@/components/blog/PostMeta';
+import ScrollReveal from '@/components/home/ScrollReveal';
+import PhotoHero from '@/components/shared/PhotoHero';
+import Container from '@/components/ui/Container';
+import { headings, posts, postsByDate } from '@/data/blog';
 
 type Props = { params: Promise<{ slug: string }> };
+
+const textLink =
+  'inline-flex min-h-11 items-center font-semibold text-brand underline decoration-accent decoration-2 underline-offset-4 hover:text-accent';
+
+const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export function generateStaticParams() {
   return posts.map(({ slug }) => ({ slug }));
@@ -27,68 +32,64 @@ export default async function BlogPostPage({ params }: Props) {
 
   // Same category first, then the newest of the rest
   const others = postsByDate.filter((item) => item !== post);
-  const related = [...others.filter((item) => item.category === post.category), ...others.filter((item) => item.category !== post.category)].slice(0, 3);
+  const related = [...others.filter((item) => item.category === post.category), ...others.filter((item) => item.category !== post.category)].slice(0, 2);
 
   return (
     <>
-      {/* `page-hero` gives the page the inner-page background, like PageHero */}
-      <section className="page-hero bg-brand page-gutter pt-header pb-40 text-white md:pb-48">
-        <div className="mx-auto max-w-4xl">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-gold">
-            <Link href="/" className="tap -mx-1.5 px-1.5">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/blog" className="tap">Blog</Link>
+      <PhotoHero
+        compact
+        title={post.title}
+        intro={post.excerpt}
+        parent={{ label: 'Blog', href: '/blog' }}
+        photo={post.banner ?? { src: post.image, alt: post.alt }}
+      >
+        <PostMeta post={post} className="mt-5 text-shirt" />
+      </PhotoHero>
+
+      <section className="page-gutter py-12 md:py-20">
+        <Container className="article-read grid gap-x-14 lg:grid-cols-[17rem_1fr]">
+          <nav aria-label="In this article" className="sticky top-36 self-start max-lg:hidden">
+            <p className="font-semibold text-brand">In this article</p>
+            <div className="relative mt-3 pl-5">
+              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-slate-200" />
+              <span aria-hidden="true" className="read-line absolute inset-y-0 left-0 w-0.5 bg-accent" />
+              <ul>
+                {headings(post).map((heading) => (
+                  <li key={heading}>
+                    <a href={`#${anchor(heading)}`} className="flex min-h-11 items-center py-1.5 leading-snug text-slate-700 hover:text-accent">{heading}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
-          <div className="mt-6"><CategoryChip category={post.category} onDark /></div>
-          <h1 className="display mt-4 text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)] leading-[0.95]">{post.title}</h1>
-          <p className="mt-5 max-w-2xl text-lg text-slate-200">{post.excerpt}</p>
-          <PostMeta post={post} className="mt-5 text-shirt" />
-        </div>
+
+          <div className="max-w-[42rem]">
+            <article className="text-xl leading-relaxed text-slate-800">
+              {post.body.map((block, index) =>
+                block.startsWith('## ') ? (
+                  <h2 key={block} id={anchor(block.slice(3))} data-reveal="title" className="display pt-10 pb-3 text-4xl text-balance text-brand md:text-5xl">{block.slice(3)}</h2>
+                ) : (
+                  <p key={block} data-reveal="rise" className={index ? 'mb-4' : 'text-2xl leading-relaxed text-brand'}>{block}</p>
+                ),
+              )}
+            </article>
+            <div className="mt-10 flex flex-wrap justify-between gap-x-8 border-t border-slate-300 pt-5">
+              <Link href="/blog" className={textLink}>All articles</Link>
+              <Link href="/contact-us" className={textLink}>Ask the school a question</Link>
+            </div>
+          </div>
+        </Container>
       </section>
 
-      <div className="page-gutter">
-        <div className="mx-auto max-w-5xl">
-          <Image
-            src={post.image}
-            alt={post.alt}
-            placeholder="blur"
-            priority
-            sizes="(min-width: 1024px) 1024px, 100vw"
-            className="-mt-32 aspect-[16/9] w-full object-cover shadow-xl shadow-brand-deep/20 md:-mt-40"
-          />
-        </div>
-      </div>
-
-      <article className="page-gutter py-12 md:py-16">
-        <div className="mx-auto max-w-[44rem]">
-          <div className="space-y-5 text-lg leading-relaxed text-slate-800">
-            {post.body.map((block) =>
-              block.startsWith('## ') ? (
-                <h2 key={block} className="display pt-6 text-3xl text-brand md:text-4xl">{block.slice(3)}</h2>
-              ) : (
-                <p key={block}>{block}</p>
-              ),
-            )}
-          </div>
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
-            <Link href="/blog" className="inline-flex items-center gap-2 font-semibold text-brand hover:text-accent">
-              <Icon name="arrowRight" className="size-5 rotate-180" />
-              All articles
-            </Link>
-            <Link href="/contact-us" className="font-semibold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-accent">
-              Questions? Contact the school
-            </Link>
-          </div>
-        </div>
-      </article>
-
-      <div className="border-t border-slate-200 bg-shirt/50 pb-8">
-        <PageSection title="More articles">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="page-gutter bg-shirt/50 py-14 md:py-20">
+        <Container>
+          <h2 data-reveal="title" className="display mb-6 text-5xl text-brand md:text-6xl">Read next</h2>
+          <ul data-reveal="cards" className="grid gap-x-14 lg:grid-cols-2">
             {related.map((item) => <PostCard key={item.slug} post={item} />)}
-          </div>
-        </PageSection>
-      </div>
+          </ul>
+        </Container>
+      </section>
+      <ScrollReveal />
     </>
   );
 }

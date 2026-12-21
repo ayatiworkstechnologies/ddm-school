@@ -1,83 +1,84 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import Icon from '@/components/ui/Icon';
-import { categories } from '@/data/blog';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import { categories, headings } from '@/data/blog';
 import type { BlogPost } from '@/types';
 import PostCard from './PostCard';
+import { PostMeta } from './PostMeta';
 
-const perPage = 6;
+const perPage = 9;
 
-/** Every article, newest first, with a category filter and page numbers. */
+/** Every article once: topic tabs, one opening article with its contents, then the rest as a simple list. */
 export default function BlogArchive({ posts }: { posts: BlogPost[] }) {
-  const [category, setCategory] = useState<string>('All');
-  const [page, setPage] = useState(1);
-  const top = useRef<HTMLDivElement>(null);
+  const [topic, setTopic] = useState('All');
+  const [limit, setLimit] = useState(perPage);
+  const [changed, setChanged] = useState(false);
 
-  const shown = category === 'All' ? posts : posts.filter((post) => post.category === category);
-  const pages = Math.max(1, Math.ceil(shown.length / perPage));
-  const visible = shown.slice((page - 1) * perPage, page * perPage);
-
-  const goTo = (next: number) => {
-    setPage(next);
-    top.current?.scrollIntoView({ block: 'start' });
-  };
-
-  const arrow = 'grid size-11 place-items-center border border-brand/30 text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white disabled:pointer-events-none disabled:opacity-30';
+  const found = topic === 'All' ? posts : posts.filter((post) => post.category === topic);
+  const [lead, ...rest] = found.slice(0, limit);
 
   return (
-    <div ref={top} className="scroll-mt-40">
-      <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+    <>
+      <div role="group" aria-label="Choose a topic" className="-mx-6 flex gap-5 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:gap-7 sm:px-0">
         {['All', ...categories].map((name) => (
           <button
             key={name}
             type="button"
-            aria-pressed={category === name}
-            onClick={() => { setCategory(name); setPage(1); }}
-            className={`border px-4 py-2 text-sm font-medium transition-colors ${
-              category === name ? 'border-brand bg-brand text-white' : 'border-brand/20 bg-shirt text-brand hover:border-brand'
+            aria-pressed={name === topic}
+            onClick={() => { setTopic(name); setLimit(perPage); setChanged(true); }}
+            className={`min-h-12 shrink-0 cursor-pointer border-b-2 text-lg font-semibold transition-colors ${
+              name === topic ? 'border-accent text-brand' : 'border-transparent text-slate-600 hover:text-brand'
             }`}
           >
             {name}
           </button>
         ))}
       </div>
+      <p role="status" className="sr-only">{found.length} {found.length === 1 ? 'article' : 'articles'}</p>
 
-      <p className="sr-only" aria-live="polite">
-        {shown.length} articles, page {page} of {pages}
-      </p>
+      <div key={topic} className={changed ? 'intro-rise' : ''}>
+        {lead && (
+          <article className="group relative mt-8 grid items-center gap-x-14 gap-y-6 lg:grid-cols-2">
+            <div data-reveal="photo" className="overflow-hidden">
+              <Image
+                src={lead.image}
+                alt=""
+                placeholder="blur"
+                sizes="(min-width: 1024px) 600px, 90vw"
+                className="aspect-3/2 w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none"
+              />
+            </div>
+            <div>
+              <PostMeta post={lead} />
+              <h3 className="display mt-3 text-4xl text-balance text-brand sm:text-5xl">
+                <Link href={`/blog/${lead.slug}`} className="transition-colors group-hover:text-accent after:absolute after:inset-0">{lead.title}</Link>
+              </h3>
+              <p className="mt-4 text-xl leading-relaxed">{lead.excerpt}</p>
+              <h4 className="mt-6 font-semibold text-brand">In this article</h4>
+              <ul className="mt-2 space-y-1.5 text-slate-700">
+                {headings(lead).map((heading) => (
+                  <li key={heading} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.6em] h-0.5 w-4 shrink-0 bg-accent" />
+                    {heading}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        )}
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((post) => <PostCard key={post.slug} post={post} />)}
+        {rest.length > 0 && (
+          <ul data-reveal="cards" className="mt-12 grid gap-x-14 border-b border-slate-300 lg:grid-cols-2">
+            {rest.map((post) => <PostCard key={post.slug} post={post} />)}
+          </ul>
+        )}
       </div>
 
-      {pages > 1 && (
-        <nav aria-label="Article pages" className="mt-12 flex items-center justify-between gap-4 border-t border-slate-200 pt-8">
-          <button type="button" onClick={() => goTo(page - 1)} disabled={page === 1} className={arrow} aria-label="Previous page">
-            <Icon name="arrowRight" className="size-5 rotate-180" />
-          </button>
-          <ol className="flex gap-2">
-            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-              <li key={n}>
-                <button
-                  type="button"
-                  onClick={() => goTo(n)}
-                  aria-current={n === page ? 'page' : undefined}
-                  aria-label={`Page ${n}`}
-                  className={`grid size-11 place-items-center text-sm font-semibold transition-colors ${
-                    n === page ? 'bg-brand text-white' : 'text-brand hover:bg-shirt'
-                  }`}
-                >
-                  {n}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <button type="button" onClick={() => goTo(page + 1)} disabled={page === pages} className={arrow} aria-label="Next page">
-            <Icon name="arrowRight" className="size-5" />
-          </button>
-        </nav>
+      {found.length > limit && (
+        <button type="button" onClick={() => setLimit(limit + perPage - 1)} className="btn btn-outline mt-10">Show more articles</button>
       )}
-    </div>
+    </>
   );
 }

@@ -70,7 +70,16 @@ export default function Footer() {
           </p>
         </div>
         <div data-keep-clear className="flex flex-wrap gap-x-5 gap-y-6">
-          {legalLinks.map((link) => <Link key={link.href} href={link.href} className="tap">{link.label}</Link>)}
+          {legalLinks.map(({ label, href }) =>
+            href.startsWith('/') ? (
+              <Link key={href} href={href} className="tap">{label}</Link>
+            ) : (
+              <a key={href} href={href} target="_blank" rel="noopener" className="tap">
+                {label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ),
+          )}
         </div>
       </div>
     </footer>

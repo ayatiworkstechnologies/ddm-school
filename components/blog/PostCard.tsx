@@ -1,31 +1,30 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '@/types';
-import { CategoryChip, PostMeta } from './PostMeta';
+import { PostMeta } from './PostMeta';
 
-/** Article card: photo, category, title, summary and date. The whole card is the link. */
-export default function PostCard({ post, className = '' }: { post: BlogPost; className?: string }) {
+/** One article in a list: small photo, title, summary and date under a thin line. The whole row is the link. */
+export default function PostCard({ post }: { post: BlogPost }) {
   return (
-    <article className={`group relative flex flex-col border border-slate-200 bg-white transition-colors hover:border-brand ${className}`}>
-      <div className="overflow-hidden">
+    <li className="group relative flex gap-5 border-t border-slate-300 py-6 sm:gap-6">
+      <div className="w-24 shrink-0 self-start overflow-hidden sm:w-40">
         <Image
           src={post.image}
           alt=""
           placeholder="blur"
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 90vw"
-          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+          sizes="(min-width: 640px) 160px, 96px"
+          className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transform-none sm:aspect-4/3"
         />
       </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div><CategoryChip category={post.category} /></div>
-        <h3 className="mt-4 text-xl font-semibold leading-snug text-brand">
-          <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
+      <div className="min-w-0">
+        <h3 className="text-xl leading-snug font-semibold text-balance text-brand">
+          <Link href={`/blog/${post.slug}`} className="decoration-accent decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">
             {post.title}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-slate-700">{post.excerpt}</p>
-        <PostMeta post={post} className="mt-5 text-slate-600" />
+        <p className="mt-1.5 text-slate-700 max-sm:hidden">{post.excerpt}</p>
+        <PostMeta post={post} className="mt-2 text-sm text-slate-600 max-sm:[&>:nth-child(n+4)]:hidden" />
       </div>
-    </article>
+    </li>
   );
 }

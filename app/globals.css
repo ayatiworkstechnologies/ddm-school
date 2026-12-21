@@ -232,6 +232,33 @@ a, button, summary { outline-offset: 5px; }
     100% { translate: 0; rotate: 0deg; }
   }
 
+  /* Admissions page: the school door opens a little further at each step */
+  .doors[data-state='in'] .door-leaf { animation: door-open 1200ms calc(500ms + var(--i) * 350ms) cubic-bezier(0.3, 0.1, 0.2, 1) backwards; }
+  @keyframes door-open { from { transform: rotateY(0deg); } }
+
+  /* Gallery album: photos settle onto the page, and on wide screens a leaf turns across the spine */
+  /* Blog article: the line beside the contents fills as the article is read */
+  @supports (animation-timeline: view()) {
+    .article-read { view-timeline: --article block; }
+    .read-line { transform-origin: top; animation: read-line linear both; animation-timeline: --article; animation-range: entry 60% exit 30%; }
+  }
+  @keyframes read-line { from { scale: 1 0; } }
+
+  .album-photo { animation: photo-place 500ms calc(250ms + var(--i) * 90ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  @keyframes photo-place { from { opacity: 0; translate: 0 1rem; rotate: -2deg; } }
+  .album-leaf { animation: leaf-turn 900ms cubic-bezier(0.45, 0.1, 0.3, 1) both; }
+  .album-leaf[data-back] { animation-name: leaf-turn-back; }
+  @keyframes leaf-turn { from { transform: rotateY(0deg); opacity: 1; } 80% { opacity: 1; } to { transform: rotateY(-180deg); opacity: 0; } }
+  @keyframes leaf-turn-back { from { transform: rotateY(-180deg); opacity: 1; } 80% { opacity: 1; } to { transform: rotateY(0deg); opacity: 0; } }
+
+  /* School photo tour: each photo drifts slowly while its bar fills, and the full bar moves the tour on */
+  .tour-photo { animation: tour-drift 6s linear both, tour-fade 600ms ease-out; }
+  .tour-bar { animation: tour-fill 4.5s linear both; }
+  [data-paused] :is(.tour-photo, .tour-bar) { animation-play-state: paused; }
+  @keyframes tour-drift { from { scale: 1; } to { scale: 1.1; } }
+  @keyframes tour-fade { from { opacity: 0; } }
+  @keyframes tour-fill { from { width: 0; } to { width: 100%; } }
+
   /* Photo banner (PhotoHero): the photo eases back to its normal size while the title rises in */
   .photo-settle { animation: photo-settle 2400ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   @keyframes photo-settle { from { scale: 1.12; } }

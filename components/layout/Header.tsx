@@ -18,18 +18,24 @@ export default function Header() {
         <div className="pointer-events-auto -mx-3 flex h-16 items-center justify-between gap-4 whitespace-nowrap bg-white px-3 shadow-lg shadow-brand-deep/15 wide:-mx-5 wide:px-5">
           <Link href="/" className="flex items-center gap-3">
             <Image src={logo} alt="" sizes="52px" loading="eager" className="size-13" />
-            <span className="display text-2xl">{site.name}</span>
+            <span>
+              <span className="display block text-2xl leading-none">{site.name}</span>
+              <span className="mt-1 block text-xs leading-none font-medium text-accent">{site.tagline}</span>
+            </span>
           </Link>
           <Navigation />
           <div className="hidden items-center gap-2 xl:flex">
-            <Link
-              href="/student-portal"
-              title="Student Portal"
+            <a
+              href={site.studentPortalUrl}
+              target="_blank"
+              rel="noopener"
+              title="Student Portal (opens in a new tab)"
               className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 px-2.5 text-sm font-semibold hover:text-accent"
             >
               <Icon name="student" className="size-5" />
               <span className="sr-only wide:not-sr-only wide:whitespace-nowrap">Student Portal</span>
-            </Link>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
             <Link href="/admissions" className="btn btn-sm btn-primary">Apply Now</Link>
           </div>
           <MobileMenu />
