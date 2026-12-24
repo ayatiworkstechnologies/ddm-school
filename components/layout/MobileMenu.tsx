@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import Icon from '@/components/ui/Icon';
 import { menuLinks, navigation } from '@/data/navigation';
-import { site } from '@/lib/site';
+import { ApplyButton } from './ApplyPopup';
 
 const iconButton = 'grid size-11 cursor-pointer place-items-center';
 
@@ -55,12 +55,8 @@ export default function MobileMenu() {
               ),
             )}
           </nav>
-          <div className="mt-auto grid gap-3 min-[22.5rem]:grid-cols-2 pt-8 text-center">
-            <a href={site.studentPortalUrl} target="_blank" rel="noopener" onClick={close} className="btn btn-sm btn-outline">
-              Student Portal
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <Link href="/admissions" onClick={close} className="btn btn-sm btn-primary">Apply Now</Link>
+          <div className="mt-auto grid pt-8 text-center">
+            <ApplyButton onOpen={close} className="btn btn-sm btn-primary" />
           </div>
         </div>
       </dialog>

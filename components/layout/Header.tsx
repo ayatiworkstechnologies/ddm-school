@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import Icon from '@/components/ui/Icon';
 import { site } from '@/lib/site';
 import logo from '@/public/images/logo.png';
 import logoWhite from '@/public/images/logo-white.png';
+import { ApplyButton, ApplyDialog } from './ApplyPopup';
 import MobileMenu from './MobileMenu';
 import HeaderBar from './HeaderBar';
 import Navigation from './Navigation';
@@ -30,23 +30,13 @@ export default function Header() {
             </span>
           </Link>
           <Navigation />
-          <div className="hidden items-center gap-2 xl:flex">
-            <a
-              href={site.studentPortalUrl}
-              target="_blank"
-              rel="noopener"
-              title="Student Portal (opens in a new tab)"
-              className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 px-2.5 text-sm font-semibold hover:text-accent"
-            >
-              <Icon name="student" className="size-5" />
-              <span className="sr-only min-[100rem]:not-sr-only min-[100rem]:whitespace-nowrap">Student Portal</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <Link href="/admissions" className="btn btn-sm btn-primary">Apply Now</Link>
+          <div className="hidden items-center xl:flex">
+            <ApplyButton className="btn btn-sm btn-primary" />
           </div>
           <MobileMenu />
         </HeaderBar>
       </div>
+      <ApplyDialog />
     </header>
   );
 }

@@ -12,9 +12,7 @@ export const site = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=D.D.M+Public+School+Korba+Chhattisgarh+495677',
   /** Paste the school's official page URLs. A social icon becomes a link once its URL is set. */
   socials: { facebook: '', instagram: '', youtube: '', twitter: '' },
-  /** Login page opened by the Student Portal buttons */
-  studentPortalUrl: 'https://ddmgroup.in/wp-login.php?redirect_to=https%3A%2F%2Fddmgroup.in%2Fwp-admin%2F&reauth=1',
-  /** Login page opened by Staff Portal in the footer. The same login as students for now. */
+  /** Login page opened by Staff Portal in the footer */
   staffPortalUrl: 'https://ddmgroup.in/wp-login.php?redirect_to=https%3A%2F%2Fddmgroup.in%2Fwp-admin%2F&reauth=1',
   hours: 'Mon – Sat: 7:30 AM – 2:30 PM',
   /** Put the brochure PDF in public/documents and set this to '/documents/<file>.pdf'. Until then visitors request it by email. */

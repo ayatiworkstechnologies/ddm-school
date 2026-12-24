@@ -4,8 +4,10 @@ const config: NextConfig = {
   allowedDevOrigins: ['192.168.29.96'],
   // 90 is for the large home page banners, 75 for everything else
   images: { qualities: [75, 90] },
-  // There is no About Us overview page: send visitors to About DDM School
   redirects: async () => [
+    // The Student Portal link was removed: old links to it go to the home page
+    { source: '/student-portal', destination: '/', permanent: false },
+    // There is no About Us overview page: send visitors to About DDM School
     { source: '/about-us', destination: '/about-us/about-ddm-school', permanent: false },
     // The pre-school was renamed from DDM Kidzee to DDM Kids
     { source: '/academics/ddm-kidzee-pre-school', destination: '/academics/ddm-kids-pre-school', permanent: true },

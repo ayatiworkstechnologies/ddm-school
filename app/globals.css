@@ -3,7 +3,8 @@
 @theme {
   --color-brand: #13194f;
   --color-brand-deep: #080d32;
-  --color-accent: #c62c25;
+  /* Antique gold (was red #c62c25). White text on it and it on white both pass 4.5:1 */
+  --color-accent: #7d5f1c;
   --color-gold: #e2c36c;
   /* Pale blue of the uniform shirt */
   --color-shirt: #e6ecf8;
@@ -63,7 +64,7 @@
 @utility btn-primary {
   background-color: var(--color-accent);
   color: #fff;
-  &:hover { background-color: #a3211b; }
+  &:hover { background-color: #634b16; }
 }
 @utility btn-outline {
   border-color: var(--color-brand);

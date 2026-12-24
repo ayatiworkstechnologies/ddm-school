@@ -5,7 +5,7 @@ import { admissionPolicies } from '@/data/admissions';
  * The privacy text describes what the site does today. Update it before adding a form that saves
  * answers, visitor statistics, a portal login or online payment. Change `legalUpdated` with every edit.
  */
-export const legalUpdated = '18 December 2026';
+export const legalUpdated = '24 December 2026';
 
 export type LegalSection = {
   id: string;
@@ -80,7 +80,7 @@ export const privacySections: LegalSection[] = [
     points: [
       'This website does not set cookies of its own or use visitor-tracking tools.',
       'The map on our Contact page comes from Google. When it loads, Google may receive details such as your IP address and may set its own cookies.',
-      'The Student Portal and Staff Portal open the login page of the school’s ddmgroup.in website, which sets its own cookies.',
+      'The Staff Portal opens the login page of the school’s ddmgroup.in website, which sets its own cookies.',
       'The company that hosts this website may keep basic technical records, such as IP addresses and visit times, to keep it running safely.',
     ],
     link: { label: 'Read Google’s privacy policy', href: 'https://policies.google.com/privacy' },
