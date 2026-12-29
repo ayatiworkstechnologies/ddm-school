@@ -5,8 +5,8 @@ import ButtonLink from '@/components/ui/ButtonLink';
 import Container from '@/components/ui/Container';
 import Icon from '@/components/ui/Icon';
 import { highlights, stats } from '@/data/home';
-import library from '@/public/images/library.jpg';
-import building from '@/public/images/school-building.jpg';
+import library from '@/public/images/home/library.webp';
+import building from '@/public/images/home/about-school.webp';
 import SectionHeading from './SectionHeading';
 
 export default function About() {
@@ -64,10 +64,10 @@ export default function About() {
             <Image
               data-reveal="photo"
               src={library}
-              alt="Senior students reading at a long table in the school library"
+              alt="A DDM student examining a specimen through a microscope in the science lab"
               placeholder="blur"
               sizes="(min-width: 1024px) 420px, 100vw"
-              className="aspect-4/5 w-full object-cover lg:w-3/4 lg:self-end"
+              className="aspect-4/5 w-full object-cover object-top lg:w-3/4 lg:self-end"
             />
             <div>
               <p className="flex items-end gap-4 md:gap-5">

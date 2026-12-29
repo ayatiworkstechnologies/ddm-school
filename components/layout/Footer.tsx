@@ -43,15 +43,15 @@ export default function Footer() {
               <span>{site.address}</span>
             </li>
             <li className="flex gap-3">
-              <Icon name="mail" className={contactIcon} />
-              <a className="-my-2.5 block break-all py-2.5 hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
-            </li>
-            <li className="flex gap-3">
               <Icon name="phone" className={contactIcon} />
               <span className="-my-2.5">
                 <a className="block py-2.5 hover:text-white" href={site.phone.href}>{site.phone.label}</a>
-                <a className="block py-2.5 hover:text-white" href={site.phone2.href}>{site.phone2.label}</a>
+                {site.phone2 && <a className="block py-2.5 hover:text-white" href={site.phone2.href}>{site.phone2.label}</a>}
               </span>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="mail" className={contactIcon} />
+              <a className="-my-2.5 block break-all py-2.5 hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
             </li>
             <li className="flex gap-3">
               <Icon name="clock" className={contactIcon} />

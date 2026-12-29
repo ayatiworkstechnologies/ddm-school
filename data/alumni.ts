@@ -1,10 +1,10 @@
 import type { StaticImageData } from 'next/image';
-import accountant from '@/public/images/alumni/chartered-accountant.jpg';
-import anesthesiologist from '@/public/images/alumni/consultant-anesthesiologist.jpg';
-import tanya from '@/public/images/alumni/dr-tanya-shrivastava.jpg';
-import iqvia from '@/public/images/alumni/iqvia.jpg';
-import navy from '@/public/images/alumni/merchant-navy.jpg';
-import adarsh from '@/public/images/toppers/1.jpg';
+import accountant from '@/public/images/about-us/student-alumni/chartered-accountant.webp';
+import anesthesiologist from '@/public/images/about-us/student-alumni/consultant-anesthesiologist.webp';
+import tanya from '@/public/images/about-us/student-alumni/dr-tanya-shrivastava.webp';
+import iqvia from '@/public/images/about-us/student-alumni/iqvia.webp';
+import navy from '@/public/images/about-us/student-alumni/merchant-navy.webp';
+import adarsh from '@/public/images/about-us/school-toppers/topper-01.webp';
 
 /** field: their line of work. title: a name, or a job title where ddmgroup.in/alumni gives no name. */
 export type Alumnus = { field: string; title: string; quote: string; /** What they took from DDM, in words from their own quote */ carried: string; photo: StaticImageData; /** Set when the face is off-centre, so narrow crops keep it in view */ focus?: string };

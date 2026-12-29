@@ -1,16 +1,10 @@
-import type { StaticImageData } from 'next/image';
-import assembly from '@/public/images/assembly.jpg';
-import classroom from '@/public/images/classroom.jpg';
-import smartClassroom from '@/public/images/facilities/smart-classroom.jpg';
-import transport from '@/public/images/facilities/transport.jpg';
-import houseTeams from '@/public/images/house-teams.jpg';
-import library from '@/public/images/library.jpg';
-import visitGreeting from '@/public/images/official-visit-greeting.jpg';
-import visitGroup from '@/public/images/official-visit-group.jpg';
-import pledge from '@/public/images/pledge.jpg';
-import building from '@/public/images/school-building.jpg';
-import scienceLab from '@/public/images/science-lab.jpg';
-import sports from '@/public/images/sports.jpg';
+import assembly from '@/public/images/home/spiritual-moral.webp';
+import classroom from '@/public/images/home/hero-3.webp';
+import library from '@/public/images/home/library.webp';
+import building from '@/public/images/home/about-school.webp';
+import scienceLab from '@/public/images/home/cognitive.webp';
+import { galleryPhotoItems } from './galleryPhotos';
+import { galleryVideoItems } from './galleryVideos';
 
 /**
  * School tour video. Paste its YouTube link here, or put the file in public/videos and write '/videos/<file>.mp4'.
@@ -28,110 +22,126 @@ export const tourStops = [
   { src: library, title: 'Library', text: 'More than 8,500 titles to choose from.', alt: 'Students reading at a long table in the school library' },
 ];
 
-/** Albums the school asked for, in order. Those still waiting for photos move to the end of the book. */
-export const galleryAlbums = [
-  { name: 'Investiture ceremony', note: 'Student leaders receive their badges and take their oath.' },
-  { name: 'Sports day', note: 'Races, games and house teams cheering each other on.' },
-  { name: 'Annual show', note: 'Music, dance and drama on the school stage.' },
-  { name: 'Classrooms & labs', note: 'Where questions are asked, tested and answered.' },
-  { name: 'Festival celebrations', note: 'The festivals we celebrate together at school.' },
-  { name: 'Campus life', note: 'Everyday moments around the school.' },
-  { name: 'Official visit', note: 'A day our students will always remember.' },
+/**
+ * Gallery categories and event sub-albums, matching the folder tree under public/images/gallery/.
+ * To add photos for an event: place them in public/images/gallery/<category>/<event>/, import them above,
+ * and add entries to `galleryPhotos` below with the matching `category` and `event` slug.
+ */
+export const galleryCategories = [
+  {
+    slug: 'sports',
+    name: 'Sports',
+    note: 'Matches, races, tournaments and house spirit on the field.',
+    events: [
+      { slug: '19-sports-day', name: '19th Sports Day', note: 'Highlights from the 19th Annual Sports Day.' },
+      { slug: 'girls-cricket-tournament', name: 'Girls Cricket Tournament', note: 'Teamwork and competitive spirit on the cricket pitch.' },
+      { slug: 'khelo-india-2025', name: 'Khelo India 2025', note: 'Students participating in Khelo India 2025.' },
+      { slug: 'sports', name: 'Sports', note: 'Everyday athletics, training and school ground moments.' },
+    ],
+  },
+  {
+    slug: 'arts-activities',
+    name: 'Arts & Activities',
+    note: 'Hands-on creativity, craft and student-led activities.',
+    events: [
+      { slug: 'crown-making', name: 'Crown Making', note: 'Creative crown-making activity by our students.' },
+      { slug: 'fireless-cooking-2026', name: 'Fireless Cooking 2026', note: 'Young chefs preparing healthy dishes without fire.' },
+    ],
+  },
+  {
+    slug: 'campus-life',
+    name: 'Campus Life',
+    note: 'Everyday moments, outings and life around the school.',
+    events: [
+      { slug: 'ddm-raw-images', name: 'DDM Campus', note: 'Our campus, assemblies, houses and daily school life.' },
+      { slug: 'picnic-to-satrenga', name: 'Picnic to Satrenga', note: 'A fun-filled school picnic trip to Satrenga.' },
+      { slug: 'summer-camp-2026', name: 'Summer Camp 2026', note: 'Games, workshops and learning during Summer Camp 2026.' },
+    ],
+  },
+  {
+    slug: 'classroom-learning',
+    name: 'Classroom Learning',
+    note: 'Where questions are asked, tested and answered.',
+    events: [
+      { slug: 'computer-lab', name: 'Computer Lab', note: 'Practical digital learning in the computer lab.' },
+      { slug: 'extempore', name: 'Extempore', note: 'Confidence and quick thinking on the speaking stage.' },
+      { slug: 'hindi-handwriting-competition', name: 'Hindi Handwriting Competition', note: 'Careful, expressive Hindi penmanship by students.' },
+      { slug: 'spell-bee', name: 'Spell Bee', note: 'Vocabulary and spelling skills put to the test.' },
+    ],
+  },
+  {
+    slug: 'special-events-achievements',
+    name: 'Special Events & Achievements',
+    note: 'Milestones, ceremonies and proud school moments.',
+    events: [
+      { slug: 'graduation-day-2026', name: 'Graduation Day 2026', note: 'Celebrating our young graduates in 2026.' },
+      { slug: 'investiture', name: 'Investiture', note: 'Student leaders receive their badges and take their oath.' },
+    ],
+  },
+  {
+    slug: 'celebrations',
+    name: 'Celebrations',
+    note: 'Festivals and national days we celebrate together at school.',
+    events: [
+      { slug: 'childrens-day-25-26', name: "Children's Day 25–26", note: "Joyful performances and activities on Children's Day." },
+      { slug: 'deepawali-activity', name: 'Deepawali Activity', note: 'Festive crafts and celebrations for Deepawali.' },
+      { slug: 'janmashtami', name: 'Janmashtami', note: 'Traditional celebrations marking Janmashtami.' },
+      { slug: 'navratri', name: 'Navratri', note: 'Music, dance and colour during Navratri.' },
+      { slug: 'republic-day', name: 'Republic Day', note: 'Flag hoisting and patriotic celebrations on Republic Day.' },
+    ],
+  },
 ] as const;
 
+export type GalleryCategory = (typeof galleryCategories)[number];
+export type GalleryCategorySlug = GalleryCategory['slug'];
+export type GalleryEventSlug = GalleryCategory['events'][number]['slug'];
+
 export type GalleryPhoto = {
-  src: StaticImageData;
-  album: (typeof galleryAlbums)[number]['name'];
+  /** Public URL path under /images/gallery/... */
+  src: string;
+  width: number;
+  height: number;
+  category: GalleryCategorySlug;
+  /** Optional event folder slug; omit for general photos that belong to the category overall. */
+  event?: GalleryEventSlug;
+  /** Optional day subfolder slug (e.g. 'day-1', 'day-2'). */
+  day?: string;
   title: string;
   /** Shown with the large photo */
   caption: string;
   alt: string;
 };
 
-/** To add a photo: put it in public/images, import it above and add it here. The pages arrange themselves. */
-export const galleryPhotos: GalleryPhoto[] = [
-  {
-    src: visitGroup,
-    album: 'Official visit',
-    title: 'A photo to remember',
-    caption: 'Our students in their navy blazers at an official visit.',
-    alt: 'Four DDM students in navy blazers and two adults standing beside a seated dignitary, with Indian flags behind them',
-  },
-  {
-    src: classroom,
-    album: 'Classrooms & labs',
-    title: 'Hands up!',
-    caption: 'Everyone wants to answer first.',
-    alt: 'DDM students in class, one smiling with a hand raised to answer',
-  },
-  {
-    src: assembly,
-    album: 'Campus life',
-    title: 'Morning assembly',
-    caption: 'The day begins with folded hands and a quiet moment.',
-    alt: 'Students with folded hands and closed eyes at morning assembly',
-  },
-  {
-    src: scienceLab,
-    album: 'Classrooms & labs',
-    title: 'In the chemistry lab',
-    caption: 'Senior students measure, mix and watch what happens.',
-    alt: 'Senior students measuring liquids together at a chemistry lab bench',
-  },
-  {
-    src: houseTeams,
-    album: 'Campus life',
-    title: 'House teams',
-    caption: 'Sparklers, Masters and Block Buster take their seats behind their banners.',
-    alt: 'Students seated in their house teams behind Sparklers, Masters and Block Buster house banners',
-  },
-  {
-    src: building,
-    album: 'Campus life',
-    title: 'Our school',
-    caption: 'The front of the school, framed by green trees.',
-    alt: 'The D.D.M Public School building in Korba',
-  },
-  {
-    src: visitGreeting,
-    album: 'Official visit',
-    title: 'Meeting a special guest',
-    caption: 'Our students are introduced at an official visit.',
-    alt: 'DDM students being introduced to a seated dignitary',
-  },
-  {
-    src: library,
-    album: 'Classrooms & labs',
-    title: 'Quiet in the library',
-    caption: 'Seniors read together while a classmate looks for the next book.',
-    alt: 'Students reading at a long table in front of library shelves labelled Class IX to XII',
-  },
-  {
-    src: sports,
-    album: 'Campus life',
-    title: 'On the field',
-    caption: 'One throw, and the whole class watching.',
-    alt: 'A student in mid-throw on the school ground while classmates watch',
-  },
-  {
-    src: pledge,
-    album: 'Campus life',
-    title: 'Taking the pledge',
-    caption: 'An arm held out, under a wide blue sky.',
-    alt: 'A DDM student in school uniform holds out an arm while taking a pledge',
-  },
-  {
-    src: transport,
-    album: 'Campus life',
-    title: 'The yellow buses',
-    caption: 'Our school buses, lined up with their drivers.',
-    alt: 'Yellow D.D.M Public School buses lined up with their drivers',
-  },
-  {
-    src: smartClassroom,
-    album: 'Classrooms & labs',
-    title: 'Maths on the smart board',
-    caption: 'A lesson on variables, terms and coefficients.',
-    alt: 'A teacher explaining algebra terms on an interactive smart board',
-  },
-];
+/** Loaded from public/images/gallery/ (see data/galleryPhotos.ts). The pages arrange themselves. */
+export const galleryPhotos: GalleryPhoto[] = galleryPhotoItems;
+
+/** Video categories matching the folder tree under public/videos/. */
+export const videoCategories = [
+  { slug: 'campus-highlights', name: 'Campus Highlights' },
+  { slug: 'cultural-moments', name: 'Cultural Moments' },
+  { slug: 'learning-in-action', name: 'Learning in Action' },
+  { slug: 'school-reels', name: 'Highlights' },
+  { slug: 'sports-and-events', name: 'Sports & Events' },
+] as const;
+
+export type VideoCategorySlug = (typeof videoCategories)[number]['slug'];
+
+export type GalleryVideo = {
+  /** YouTube link (watch, share, shorts, live or embed) or a local file path like '/videos/campus-highlights/clip.mp4'. */
+  url: string;
+  title: string;
+  category: VideoCategorySlug;
+  orientation: 'landscape' | 'portrait';
+  width?: number;
+  height?: number;
+  description: string;
+  /** Optional poster image path (for local videos or custom YouTube thumbnails). */
+  poster?: string;
+  duration?: string;
+};
+
+/**
+ * School videos shown in the Video gallery section on /gallery.
+ * Loaded from public/videos/ (see data/galleryVideos.ts).
+ */
+export const galleryVideos: GalleryVideo[] = galleryVideoItems;

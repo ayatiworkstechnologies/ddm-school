@@ -8,7 +8,7 @@ import Container from '@/components/ui/Container';
 import { alumni } from '@/data/alumni';
 import { calendarSections, calendarYear } from '@/data/assessments';
 import { toppers } from '@/data/toppers';
-import library from '@/public/images/library.jpg';
+import library from '@/public/images/about-us/school-toppers/banner.webp';
 
 export const metadata: Metadata = {
   title: 'School Toppers',

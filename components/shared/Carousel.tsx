@@ -33,21 +33,32 @@ export default function Carousel({ label, children, grid, reveal = grid ? 'photo
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
   const lastMoved = useRef(0);
+  const drag = useRef<{ active: boolean; startX: number; startScroll: number }>({
+    active: false,
+    startX: 0,
+    startScroll: 0,
+  });
 
   function update() {
     const el = list.current;
     if (!el) return;
     lastMoved.current = Date.now();
     setAtStart(el.scrollLeft < 8);
-    const end = el.scrollLeft + el.clientWidth > el.scrollWidth - 8;
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
     setAtEnd(end);
     setCurrent(end ? el.children.length - 1 : Math.round(el.scrollLeft / (slideStep(el) || 1)));
   }
 
   useEffect(() => {
+    const el = list.current;
     update();
     window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    const observer = el ? new ResizeObserver(update) : null;
+    if (el && observer) observer.observe(el);
+    return () => {
+      window.removeEventListener('resize', update);
+      observer?.disconnect();
+    };
   }, []);
 
   // Lets the stylesheet bring the current slide forward on phones
@@ -75,8 +86,8 @@ export default function Carousel({ label, children, grid, reveal = grid ? 'photo
       if (Date.now() - lastMoved.current < slideTime) return;
       const pointing = window.matchMedia('(hover: hover)').matches && el.matches(':hover');
       const keyboard = el.matches(':focus-visible') || el.querySelector(':focus-visible');
-      if (pointing || keyboard || document.hidden || document.querySelector('dialog[open]')) return;
-      if (el.scrollLeft + el.clientWidth > el.scrollWidth - 8) el.scrollTo({ left: 0, behavior: 'smooth' });
+      if (drag.current.active || pointing || keyboard || document.hidden || document.querySelector('dialog[open]')) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) el.scrollTo({ left: 0, behavior: 'smooth' });
       else move(1);
     }, 500);
     return () => clearInterval(timer);
@@ -85,8 +96,37 @@ export default function Carousel({ label, children, grid, reveal = grid ? 'photo
   function move(direction: 1 | -1) {
     const el = list.current;
     if (!el) return;
+    const step = slideStep(el);
+    if (!step) return;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: direction * slideStep(el), behavior: calm ? 'auto' : 'smooth' });
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const currentIndex = Math.round(el.scrollLeft / step);
+    const target = Math.min(maxScroll, Math.max(0, (currentIndex + direction) * step));
+    el.scrollTo({ left: target, behavior: calm ? 'auto' : 'smooth' });
+  }
+
+  function onPointerDown(event: React.PointerEvent<HTMLUListElement>) {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if ((event.target as HTMLElement).closest('a, button')) return;
+    const el = list.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 1) return;
+    drag.current = { active: true, startX: event.clientX, startScroll: el.scrollLeft };
+    el.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event: React.PointerEvent<HTMLUListElement>) {
+    if (!drag.current.active) return;
+    const el = list.current;
+    if (!el) return;
+    el.scrollLeft = drag.current.startScroll - (event.clientX - drag.current.startX);
+  }
+
+  function onPointerUp(event: React.PointerEvent<HTMLUListElement>) {
+    if (!drag.current.active) return;
+    drag.current.active = false;
+    const el = list.current;
+    if (el?.hasPointerCapture(event.pointerId)) el.releasePointerCapture(event.pointerId);
+    update();
   }
 
   return (
@@ -99,10 +139,14 @@ export default function Carousel({ label, children, grid, reveal = grid ? 'photo
             data-reveal={reveal}
             tabIndex={atStart && atEnd ? undefined : 0}
             onScroll={update}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
             className={`carousel-track [scrollbar-width:none] ${
               grid
                 ? `max-sm:page-gutter max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto ${grid}`
-                : 'flex max-lg:page-gutter snap-x snap-mandatory gap-4 overflow-x-auto'
+                : 'flex max-lg:page-gutter cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto select-none active:cursor-grabbing'
             }`}
           >
             {children}

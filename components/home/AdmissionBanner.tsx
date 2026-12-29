@@ -4,7 +4,7 @@ import SectionMarker from '@/components/shared/SectionMarker';
 import Container from '@/components/ui/Container';
 import Icon from '@/components/ui/Icon';
 import { site } from '@/lib/site';
-import building from '@/public/images/school-building.jpg';
+import building from '@/public/images/home/about-school.webp';
 import SectionHeading from './SectionHeading';
 
 /** Admissions call-out: the school building under a deep navy shade, so this band stands out on the page. */

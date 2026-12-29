@@ -7,8 +7,8 @@ import ButtonLink from '@/components/ui/ButtonLink';
 import Container from '@/components/ui/Container';
 import { streams } from '@/data/alumni';
 import { site } from '@/lib/site';
-import assembly from '@/public/images/assembly.jpg';
-import building from '@/public/images/school-building.jpg';
+import assembly from '@/public/images/about-us/student-alumni/banner.webp';
+import building from '@/public/images/about-us/student-alumni/campus.webp';
 
 export const metadata: Metadata = {
   title: 'Student Alumni',

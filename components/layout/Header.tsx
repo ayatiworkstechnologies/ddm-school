@@ -18,15 +18,15 @@ export default function Header() {
       <div className="page-gutter pt-3 pb-3 lg:pt-5">
         {/* The bar reaches past the page margin so the logo lines up with the content below */}
         <HeaderBar className="pointer-events-auto -mx-3 flex h-22 items-center justify-between gap-4 whitespace-nowrap bg-white px-3 shadow-lg shadow-brand-deep/15 wide:-mx-5 wide:px-5">
-          <Link href="/" className="flex items-center gap-3">
-            {/* White crest while the bar is clear over the banner, the coloured one once it turns white (see globals.css) */}
-            <span className="relative size-20 shrink-0">
-              <Image src={logo} alt="" sizes="80px" loading="eager" className="logo-colour size-20" />
-              <Image src={logoWhite} alt="" sizes="80px" loading="eager" className="logo-white absolute inset-0 size-20 opacity-0" />
+          <Link href="/" className="flex items-center gap-3.5">
+            {/* Official coloured crest on a crisp white badge so every detail reads clearly over bright photos and the navy bar */}
+            <span className="relative grid size-16 shrink-0 place-items-center rounded-full bg-white p-1.5 shadow-md shadow-brand-deep/25 ring-2 ring-gold/60 sm:size-20 lg:size-22">
+              <Image src={logo} alt="" sizes="88px" loading="eager" className="logo-colour size-full object-contain" />
+              <Image src={logoWhite} alt="" sizes="88px" loading="eager" className="logo-white hidden" />
             </span>
             <span>
-              <span className="display block text-2xl leading-none">{site.name}</span>
-              <span className="mt-1 block text-xs leading-none font-medium text-accent">{site.tagline}</span>
+              <span className="display block text-2xl leading-none sm:text-[1.75rem]">{site.name}</span>
+              <span className="mt-1 block text-xs leading-none font-medium tracking-wide text-accent">{site.tagline}</span>
             </span>
           </Link>
           <Navigation />

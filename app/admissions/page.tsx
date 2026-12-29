@@ -3,13 +3,12 @@ import Link from 'next/link';
 import InquiryForm from '@/components/home/InquiryForm';
 import ScrollReveal from '@/components/home/ScrollReveal';
 import AdmissionSteps from '@/components/shared/AdmissionSteps';
-import DocumentChecklist from '@/components/shared/DocumentChecklist';
 import PhotoHero from '@/components/shared/PhotoHero';
 import SectionNav from '@/components/shared/SectionNav';
 import Container from '@/components/ui/Container';
 import { admissionPolicies } from '@/data/admissions';
 import { site } from '@/lib/site';
-import classroom from '@/public/images/classroom.jpg';
+import classroom from '@/public/images/admissions/banner.webp';
 
 export const metadata: Metadata = {
   title: 'Admissions',
@@ -18,7 +17,6 @@ export const metadata: Metadata = {
 
 const sections = [
   { id: 'how-to-apply', label: 'How to apply' },
-  { id: 'documents', label: 'Documents' },
   { id: 'fees-and-rules', label: 'Fees & rules' },
   { id: 'inquiry', label: 'Send an inquiry' },
 ];
@@ -32,6 +30,8 @@ const questions = [
   { question: 'What will they study?', link: 'See the curriculum', href: '/academics/curriculum-overview' },
 ];
 
+const prospectusRequest = `mailto:${site.email}?subject=${encodeURIComponent('School prospectus request')}&body=${encodeURIComponent('Please send me the D.D.M Public School prospectus.\r\n\r\nName:\r\nMobile:\r\nClass of interest:')}`;
+
 export default function AdmissionsPage() {
   return (
     <>
@@ -39,7 +39,19 @@ export default function AdmissionsPage() {
         title="Admissions"
         intro={`Our door is open for ${site.admissionSession}, from Nursery to Class XII. Here is how to come in.`}
         photo={{ src: classroom, alt: 'DDM students in class, one smiling with a hand raised to answer', position: 'object-[50%_48%]' }}
-      />
+      >
+        <div className="mt-6 flex flex-wrap gap-3">
+          {site.brochureUrl ? (
+            <a href={site.brochureUrl} download className="btn btn-light">
+              Download School Prospectus
+            </a>
+          ) : (
+            <a href={prospectusRequest} className="btn btn-light">
+              Download School Prospectus
+            </a>
+          )}
+        </div>
+      </PhotoHero>
 
       <div>
         <SectionNav links={sections} />
@@ -51,19 +63,7 @@ export default function AdmissionsPage() {
           </Container>
         </section>
 
-        <section id="documents" className={`bg-shirt ${band}`}>
-          <Container className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
-            <div>
-              <h2 data-reveal="title" className={`${heading} text-brand`}>Get your papers ready</h2>
-              <p data-reveal="rise" className="mt-4 max-w-prose text-xl leading-relaxed">
-                Tick each one as you find it. Your ticks are only for you: they are not saved or sent to us.
-              </p>
-            </div>
-            <DocumentChecklist />
-          </Container>
-        </section>
-
-        <section id="fees-and-rules" className={band}>
+        <section id="fees-and-rules" className={`bg-shirt ${band}`}>
           <Container>
             <h2 data-reveal="title" className={`${heading} text-brand`}>Good to know before you apply</h2>
             <ul data-reveal="cards" className="mt-8 grid gap-8 md:grid-cols-3">
@@ -79,7 +79,7 @@ export default function AdmissionsPage() {
                 </li>
               ))}
             </ul>
-            <div data-reveal="rise" className="mt-12 grid gap-4 border-l-4 border-accent bg-shirt p-6 sm:p-8 lg:grid-cols-[1fr_3fr] lg:gap-10">
+            <div data-reveal="rise" className="mt-12 grid gap-4 border-l-4 border-accent bg-white p-6 sm:p-8 lg:grid-cols-[1fr_3fr] lg:gap-10">
               <h3 className="display text-3xl text-brand">School rules</h3>
               <ul className="space-y-3 text-lg leading-snug text-slate-800">
                 {admissionPolicies.map((policy) => (

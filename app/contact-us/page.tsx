@@ -8,7 +8,7 @@ import Container from '@/components/ui/Container';
 import Icon from '@/components/ui/Icon';
 import { campusVisit, closedDays, mapEmbedUrl } from '@/data/contact';
 import { site } from '@/lib/site';
-import building from '@/public/images/school-building.jpg';
+import building from '@/public/images/contact-us/banner.webp';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -85,9 +85,11 @@ export default function ContactUsPage() {
             <p data-reveal="rise" className="mt-4 max-w-prose text-xl leading-relaxed text-shirt">
               Leave your name and number with your question. The school office will reply by phone or email.
             </p>
-            <p data-reveal="rise" className="mt-6 text-shirt">
-              Other office number: <a href={site.phone2.href} className="font-semibold text-white underline decoration-gold underline-offset-4 hover:text-gold">{site.phone2.label}</a>
-            </p>
+            {site.phone2 && (
+              <p data-reveal="rise" className="mt-6 text-shirt">
+                Other office number: <a href={site.phone2.href} className="font-semibold text-white underline decoration-gold underline-offset-4 hover:text-gold">{site.phone2.label}</a>
+              </p>
+            )}
           </div>
           <div data-reveal="rise"><InquiryForm general /></div>
         </Container>

@@ -4,9 +4,11 @@ import { useEffect, useRef } from 'react';
 import Popup from '@/components/shared/Popup';
 import { openOnce, openPopup } from '@/lib/popup';
 import { site } from '@/lib/site';
-import building from '@/public/images/school-building.jpg';
+import building from '@/public/images/home/about-school.webp';
 
 const popupId = 'brochure-popup';
+/** Set to true to automatically open the brochure pop-up when scrolling past the marker. */
+const autoOpen = false;
 const request = `mailto:${site.email}?subject=${encodeURIComponent('School brochure request')}&body=${encodeURIComponent('Please send me the school brochure.\r\n\r\nName:\r\nMobile:\r\nClass of interest:')}`;
 
 /** Opens once per page load when the visitor scrolls to the spot where this is placed on the page. */
@@ -15,6 +17,7 @@ export default function BrochurePopup() {
   const marker = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!autoOpen) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && openOnce(dialog.current, popupId)) observer.disconnect();
     });

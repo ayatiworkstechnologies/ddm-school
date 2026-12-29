@@ -3,21 +3,23 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import Icon from '@/components/ui/Icon';
+import { openPopup } from '@/lib/popup';
 import { site } from '@/lib/site';
-import assembly from '@/public/images/assembly.jpg';
-import classroom from '@/public/images/classroom.jpg';
-import library from '@/public/images/library.jpg';
-import visitGreeting from '@/public/images/official-visit-greeting.jpg';
-import visitGroup from '@/public/images/official-visit-group.jpg';
+import assembly from '@/public/images/home/hero-4.webp';
+import classroom from '@/public/images/home/hero-3.webp';
+import library from '@/public/images/home/hero-5.webp';
+import visitGreeting from '@/public/images/home/hero-2.webp';
+import visitGroup from '@/public/images/home/hero-1.webp';
 import NoticePanel from './NoticePanel';
 
 // `line` is the headline, shown on two rows. Keep each row under 15 letters.
+// The original banner shows only the school name and tagline, so the headlines use those and facts stated on ddmgroup.in.
 const slides = [
-  { label: 'Official visit', line: ['A proud day', 'for our school'], image: visitGroup, alt: 'Four DDM students in navy blazers and two adults standing beside a seated dignitary, with Indian flags behind them', position: 'object-[62%_50%] sm:object-[50%_60%] short:object-[50%_30%]' },
-  { label: 'Meeting the students', line: ['Big dreams', 'start early'], image: visitGreeting, alt: 'DDM students being introduced to the dignitary', position: 'max-sm:portrait:origin-top max-sm:portrait:scale-112 object-[50%_50%] sm:object-[50%_40%] short:object-[50%_0%]' },
-  { label: 'Classroom', line: ['Excellence', 'in education'], image: classroom, alt: 'A smiling DDM student in a navy sweater raises a hand in class', position: 'object-[66%_0%] sm:object-[42%_0%] short:object-[42%_32%]' },
-  { label: 'Morning assembly', line: ['Strong values', 'for life'], image: assembly, alt: 'Students with folded hands and closed eyes at morning assembly', position: 'object-[42%_30%]' },
-  { label: 'Library', line: ['Big ideas', 'start here'], image: library, alt: 'Senior students reading at a long table in the school library', position: 'max-sm:portrait:origin-top max-sm:portrait:scale-112 object-[88%_50%] sm:object-center' },
+  { label: 'Yoga & values', line: ['D.D.M Public', 'School, Korba'], image: visitGroup, alt: 'Senior DDM students practicing pranayama outdoors on the campus lawn', position: 'object-[50%_25%]' },
+  { label: 'Safe transport', line: ['Serving Korba', 'since 2001'], image: visitGreeting, alt: 'Young DDM students in yellow uniforms standing beside the school bus with an attendant', position: 'object-[65%_30%] sm:object-[50%_30%] short:object-[50%_20%]' },
+  { label: 'Mindfulness', line: ['Excellence', 'in education'], image: classroom, alt: 'Primary DDM students practicing outdoor mindfulness exercises with a teacher', position: 'object-[60%_30%] sm:object-[50%_35%] short:object-[50%_25%]' },
+  { label: 'Morning assembly', line: ['Value-based', 'education'], image: assembly, alt: 'DDM students with folded hands and closed eyes at morning assembly in golden sunlight', position: 'object-[50%_25%] sm:object-[50%_25%] short:object-[50%_25%]' },
+  { label: 'D.D.M Campus', line: ['Nursery to', 'Class XII'], image: library, alt: 'Entrance gate of the D.D.M Public School campus in Korba', position: 'object-[50%_40%] sm:object-center' },
 ];
 const slideTime = 6000;
 
@@ -75,6 +77,20 @@ export default function Hero() {
       <div className={`${gutter} absolute inset-x-0 bottom-4 flex flex-col-reverse gap-2 sm:bottom-8 sm:flex-row sm:items-end sm:justify-between lg:bottom-10 short:bottom-4 short:flex-row short:items-end short:justify-between`}>
         {/* Phones: the headline sits just above the notices. From tablets up it is pinned to the lower left. */}
         <div className="pointer-events-none -z-10 order-last mb-3 sm:absolute sm:inset-x-0 sm:bottom-16 sm:mb-0 sm:page-gutter sm:wide:px-[5.55vw] lg:bottom-18 short:absolute short:inset-x-0 short:bottom-14 short:mb-0 short:page-gutter">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => {
+              const dialog = document.getElementById('apply-form');
+              if (dialog instanceof HTMLDialogElement && !dialog.open) openPopup(dialog);
+            }}
+            className="pointer-events-auto glass group mb-5 inline-flex min-h-11 cursor-pointer items-center gap-3 border-l-4 border-gold px-4 py-2 text-left text-sm transition-colors hover:bg-brand-deep/85 sm:text-base"
+          >
+            <span className="font-semibold tracking-wider text-gold uppercase">Admissions Open 2027–28</span>
+            <span aria-hidden="true" className="text-white/40">|</span>
+            <span className="text-white">Nursery to Class XII</span>
+            <Icon name="arrowRight" className="size-4 shrink-0 text-gold transition-transform duration-200 group-hover:translate-x-1" />
+          </button>
           <h1 className="sr-only">{site.name}, Korba: excellence in education since 2001</h1>
           <div className="@container grid">
             {slides.map(({ label, line: [start, end] }, index) => (

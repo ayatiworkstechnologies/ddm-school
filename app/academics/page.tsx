@@ -8,7 +8,7 @@ import { toyBlock, toyBlocks } from '@/components/shared/toyBlocks';
 import ButtonLink from '@/components/ui/ButtonLink';
 import Container from '@/components/ui/Container';
 import { classes, stageTones } from '@/data/curriculum';
-import classroom from '@/public/images/classroom.jpg';
+import classroom from '@/public/images/academics/overview/banner.webp';
 
 export const metadata: Metadata = {
   title: 'Academics',

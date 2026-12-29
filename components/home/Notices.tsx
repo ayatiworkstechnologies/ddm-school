@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import SectionMarker from '@/components/shared/SectionMarker';
 import Container from '@/components/ui/Container';
-import { postsByDate } from '@/data/blog';
+import { Words } from './SectionHeading';
 import { notices } from '@/data/home';
 
 export default function Notices() {
@@ -11,7 +11,7 @@ export default function Notices() {
         <SectionMarker letter="I" label="News" />
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr] lg:gap-20">
         <div>
-          <h2 data-reveal="title" className="display text-5xl">Latest notices</h2>
+          <h2 data-reveal="words" className="display text-5xl"><Words text="Latest notices" /></h2>
           <ul data-reveal="cards" className="mt-4 divide-y divide-brand/20">
             {notices.map(({ text, href, isNew }) => (
               <li key={text} className="flex items-baseline justify-between gap-4 py-4 text-lg leading-snug">
@@ -22,16 +22,19 @@ export default function Notices() {
           </ul>
         </div>
         <div>
-          <h2 data-reveal="title" className="display text-5xl">From the blog</h2>
-          <ul data-reveal="cards" className="mt-4 space-y-5 pt-4">
-            {postsByDate.slice(0, 3).map(({ slug, title }) => (
-              <li key={slug}>
-                <Link href={`/blog/${slug}`} className="-my-3 block py-3 leading-snug text-brand underline decoration-slate-300 underline-offset-4 hover:decoration-accent">
-                  {title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <h2 data-reveal="words" className="display text-5xl"><Words text="From the blog" /></h2>
+          <div data-reveal="rise" className="mt-6 border border-dashed border-brand/25 bg-shirt p-6">
+            <p className="text-xs font-semibold tracking-widest text-accent uppercase">Coming soon</p>
+            <p className="mt-2 leading-relaxed text-slate-700">
+              Articles and school stories are coming soon. Please check back shortly.
+            </p>
+            <Link
+              href="/blog"
+              className="tap mt-3 font-semibold text-brand underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+            >
+              Visit blog
+            </Link>
+          </div>
         </div>
         </div>
       </Container>

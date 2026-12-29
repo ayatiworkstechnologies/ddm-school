@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/shared/LegalPage';
 import { privacySections, privacySummary } from '@/data/legal';
-import building from '@/public/images/school-building.jpg';
+import building from '@/public/images/home/about-school.webp';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',

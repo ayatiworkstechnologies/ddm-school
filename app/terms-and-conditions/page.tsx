@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/shared/LegalPage';
 import { termsSections, termsSummary } from '@/data/legal';
-import library from '@/public/images/library.jpg';
+import library from '@/public/images/home/library.webp';
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions',

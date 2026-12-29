@@ -6,7 +6,7 @@ import PhotoHero from '@/components/shared/PhotoHero';
 import SectionNav from '@/components/shared/SectionNav';
 import Container from '@/components/ui/Container';
 import { amenities, facilities } from '@/data/facilities';
-import building from '@/public/images/school-building.jpg';
+import building from '@/public/images/facilities/banner.webp';
 
 export const metadata: Metadata = {
   title: 'Facilities',
@@ -23,7 +23,7 @@ export default function FacilitiesPage() {
       <PhotoHero
         title="Facilities"
         intro="Follow one school day, from the morning bus to the last cheer on the field."
-        photo={{ src: building, alt: 'The D.D.M Public School building in Korba', position: 'object-[52%_40%]' }}
+        photo={{ src: building, alt: 'DDM students gathered on the campus sports ground during the 19th Annual Sports Day', position: 'object-[50%_35%]' }}
       />
 
       <div>

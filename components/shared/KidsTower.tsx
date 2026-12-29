@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import ButtonLink from '@/components/ui/ButtonLink';
+import Icon from '@/components/ui/Icon';
 import { toyBlock, toyBlocks } from './toyBlocks';
 import { ageGroups } from '@/data/kids';
 
@@ -68,23 +69,54 @@ export default function KidsTower() {
 
   return (
     <>
-      <div className="mt-10 grid gap-6 bg-shirt p-6 sm:p-8 md:grid-cols-[20rem_1fr] md:items-center md:gap-12">
+      <div className="mt-10 grid gap-8 border border-brand/15 border-l-4 border-l-gold bg-white p-6 shadow-sm sm:p-8 md:grid-cols-[22rem_1fr] md:items-center md:gap-10">
         <div>
-          <label htmlFor="birthday" className="block text-lg font-semibold text-brand">Your child’s date of birth</label>
-          <input
-            id="birthday"
-            type="date"
-            max={now || undefined}
-            value={birthday}
-            onChange={(event) => setBirthday(event.target.value)}
-            className="mt-2 min-h-12 w-full border border-brand/40 bg-white px-4 text-lg"
-          />
+          <p className="text-xs font-semibold tracking-widest text-accent uppercase">Age group finder</p>
+          <label htmlFor="birthday" className="mt-1 block text-xl font-semibold text-brand">
+            Your child’s date of birth
+          </label>
+          <div className="mt-3 flex items-center gap-2">
+            <input
+              id="birthday"
+              type="date"
+              max={now || undefined}
+              value={birthday}
+              onChange={(event) => setBirthday(event.target.value)}
+              className="min-h-12 w-full border border-brand/30 bg-shirt/40 px-4 text-lg text-brand transition-colors focus:border-brand focus:bg-white focus:outline-none"
+            />
+            {birthday && (
+              <button
+                type="button"
+                onClick={() => setBirthday('')}
+                className="min-h-12 shrink-0 cursor-pointer border border-brand/25 px-3 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-shirt"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
-        <div aria-live="polite" className="md:min-h-24 md:content-center">
+        <div aria-live="polite" className="md:border-l md:border-brand/15 md:pl-10">
           {birthday && now ? (
             <Result birthday={birthday} now={now} match={match} />
           ) : (
-            <p className="text-lg text-slate-700">Enter the date to find their group. It stays on this page and is not sent to us.</p>
+            <div className="flex items-start gap-4">
+              <span className="grid size-11 shrink-0 place-items-center bg-shirt text-brand">
+                <Icon name="calendar" className="size-5" />
+              </span>
+              <div>
+                <p className="text-lg font-semibold text-brand">Find the right pre-school group instantly</p>
+                <p className="mt-1 max-w-prose text-base leading-relaxed text-slate-600">
+                  Select a date to highlight your child’s matching group below. It stays privately on this device and is never sent to us.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {ageGroups.map(({ name, age }) => (
+                    <span key={name} className="bg-shirt px-2.5 py-1 text-xs font-medium text-brand">
+                      {name}: {age}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>

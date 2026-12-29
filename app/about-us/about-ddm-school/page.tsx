@@ -9,8 +9,8 @@ import Container from '@/components/ui/Container';
 import { founderPhoto, mission, pillars, principalMessage, schoolFacts, schoolWords, values, vision } from '@/data/about';
 import { management } from '@/data/faculty';
 import { testimonials } from '@/data/home';
-import pledge from '@/public/images/pledge.jpg';
-import building from '@/public/images/school-building.jpg';
+import pledge from '@/public/images/about-us/about-ddm-school/what we promise each child-section.png';
+import building from '@/public/images/about-us/about-ddm-school/banner.webp';
 
 export const metadata: Metadata = {
   title: 'About DDM School',
@@ -30,8 +30,8 @@ export default function AboutDDMSchoolPage() {
         intro="A school in Korba built in one man’s memory, for every child who walks up this drive."
         photo={{
           src: building,
-          alt: 'Front of the D.D.M Public School building in Korba, with a palm-lined driveway leading to the entrance',
-          position: 'object-[52%_40%]',
+          alt: 'Entrance gate of the D.D.M Public School campus in Korba',
+          position: 'object-[50%_40%]',
         }}
       />
 
@@ -92,11 +92,11 @@ export default function AboutDDMSchoolPage() {
         <div data-reveal="photo" className="relative aspect-4/3 lg:aspect-auto">
           <Image
             src={pledge}
-            alt="A DDM student in school uniform holds out an arm while taking a pledge under a blue sky"
+            alt="DDM students praying with folded hands in golden morning sunlight"
             fill
             placeholder="blur"
             sizes="(min-width: 1024px) 90vw, 100vw"
-            className="object-cover object-[72%_50%]"
+            className="object-cover object-[50%_25%]"
           />
         </div>
         <div className="px-6 py-16 md:py-24 lg:pl-16 wide:pr-[max(5rem,calc((100vw-90rem)/2))]">

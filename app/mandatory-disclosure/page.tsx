@@ -17,7 +17,7 @@ import {
   staff,
   teacherLevels,
 } from '@/data/disclosure';
-import building from '@/public/images/school-building.jpg';
+import building from '@/public/images/home/about-school.webp';
 
 export const metadata: Metadata = {
   title: 'Public Mandatory Disclosure',

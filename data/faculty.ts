@@ -1,14 +1,14 @@
 import type { StaticImageData } from 'next/image';
-import p1 from '@/public/images/faculty/1.jpg';
-import p2 from '@/public/images/faculty/2.jpg';
-import p3 from '@/public/images/faculty/3.jpg';
-import p4 from '@/public/images/faculty/4.jpg';
-import p5 from '@/public/images/faculty/5.jpg';
-import p6 from '@/public/images/faculty/6.jpg';
-import p7 from '@/public/images/faculty/7.jpg';
-import p8 from '@/public/images/faculty/8.jpg';
-import p9 from '@/public/images/faculty/9.jpg';
-import p10 from '@/public/images/faculty/10.jpg';
+import p1 from '@/public/images/about-us/faculty-and-staff/faculty-01.webp';
+import p2 from '@/public/images/about-us/faculty-and-staff/faculty-02.webp';
+import p3 from '@/public/images/about-us/faculty-and-staff/faculty-03.webp';
+import p4 from '@/public/images/about-us/faculty-and-staff/faculty-04.webp';
+import p5 from '@/public/images/about-us/faculty-and-staff/faculty-05.webp';
+import p6 from '@/public/images/about-us/faculty-and-staff/faculty-06.webp';
+import p7 from '@/public/images/about-us/faculty-and-staff/faculty-07.webp';
+import p8 from '@/public/images/about-us/faculty-and-staff/faculty-08.webp';
+import p9 from '@/public/images/about-us/faculty-and-staff/faculty-09.webp';
+import p10 from '@/public/images/about-us/faculty-and-staff/faculty-10.webp';
 
 export type Person = { name: string; role: string; detail?: string; photo?: StaticImageData };
 

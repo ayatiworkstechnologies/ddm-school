@@ -1,19 +1,19 @@
 import type { StaticImageData } from 'next/image';
-import t1 from '@/public/images/toppers/1.jpg';
-import t2 from '@/public/images/toppers/2.jpg';
-import t3 from '@/public/images/toppers/3.jpg';
-import t4 from '@/public/images/toppers/4.jpg';
-import t5 from '@/public/images/toppers/5.jpg';
-import t6 from '@/public/images/toppers/6.jpg';
-import t7 from '@/public/images/toppers/7.jpg';
-import t8 from '@/public/images/toppers/8.jpg';
-import t9 from '@/public/images/toppers/9.jpg';
-import t10 from '@/public/images/toppers/10.jpg';
-import t11 from '@/public/images/toppers/11.jpg';
-import t12 from '@/public/images/toppers/12.jpg';
-import t13 from '@/public/images/toppers/13.jpg';
-import t14 from '@/public/images/toppers/14.jpg';
-import t15 from '@/public/images/toppers/15.jpg';
+import t1 from '@/public/images/about-us/school-toppers/topper-01.webp';
+import t2 from '@/public/images/about-us/school-toppers/topper-02.webp';
+import t3 from '@/public/images/about-us/school-toppers/topper-03.webp';
+import t4 from '@/public/images/about-us/school-toppers/topper-04.webp';
+import t5 from '@/public/images/about-us/school-toppers/topper-05.webp';
+import t6 from '@/public/images/about-us/school-toppers/topper-06.webp';
+import t7 from '@/public/images/about-us/school-toppers/topper-07.webp';
+import t8 from '@/public/images/about-us/school-toppers/topper-08.webp';
+import t9 from '@/public/images/about-us/school-toppers/topper-09.webp';
+import t10 from '@/public/images/about-us/school-toppers/topper-10.webp';
+import t11 from '@/public/images/about-us/school-toppers/topper-11.webp';
+import t12 from '@/public/images/about-us/school-toppers/topper-12.webp';
+import t13 from '@/public/images/about-us/school-toppers/topper-13.webp';
+import t14 from '@/public/images/about-us/school-toppers/topper-14.webp';
+import t15 from '@/public/images/about-us/school-toppers/topper-15.webp';
 
 export type Topper = { name: string; score: number; photo: StaticImageData };
 

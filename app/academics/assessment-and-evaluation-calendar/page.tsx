@@ -4,7 +4,7 @@ import ExamCalendar from '@/components/shared/ExamCalendar';
 import PhotoHero from '@/components/shared/PhotoHero';
 import Container from '@/components/ui/Container';
 import { calendarYear } from '@/data/assessments';
-import library from '@/public/images/library.jpg';
+import library from '@/public/images/academics/assessment-evaluation-calendar/banner.webp';
 
 export const metadata: Metadata = {
   title: 'Assessment & Evaluation Calendar',

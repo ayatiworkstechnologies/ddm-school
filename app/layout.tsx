@@ -3,6 +3,7 @@ import { Anek_Latin, Cormorant_Garamond, Jost, League_Gothic } from 'next/font/g
 import BackToTop from '@/components/layout/BackToTop';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import './globals.css';
 
 const anek = Anek_Latin({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anek' });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppButton />
         <BackToTop />
       </body>
     </html>

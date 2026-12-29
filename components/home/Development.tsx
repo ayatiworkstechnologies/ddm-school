@@ -2,11 +2,11 @@ import Image, { type StaticImageData } from 'next/image';
 import Carousel from '@/components/shared/Carousel';
 import SectionMarker from '@/components/shared/SectionMarker';
 import Container from '@/components/ui/Container';
-import assembly from '@/public/images/assembly.jpg';
-import houses from '@/public/images/house-teams.jpg';
-import pledge from '@/public/images/pledge.jpg';
-import lab from '@/public/images/science-lab.jpg';
-import sports from '@/public/images/sports.jpg';
+import assembly from '@/public/images/home/spiritual-moral.webp';
+import houses from '@/public/images/home/social.webp';
+import pledge from '@/public/images/home/emotional.webp';
+import lab from '@/public/images/home/cognitive.webp';
+import sports from '@/public/images/home/physical.webp';
 import { BrochureButton } from './BrochurePopup';
 import SectionHeading from './SectionHeading';
 
@@ -16,36 +16,38 @@ type Area = { title: string; text: string; image: StaticImageData; alt: string; 
 const areas: Area[] = [
   {
     title: 'Cognitive',
-    text: 'Students question, test and work things out for themselves in physics, chemistry and biology labs.',
+    text: 'Teaching builds deep understanding rather than rote learning, with hands-on work in computer, physics, chemistry and biology labs.',
     image: lab,
-    alt: 'Senior students measuring liquids together at a chemistry lab bench',
+    alt: 'A DDM student working on a presentation at a desktop computer in the lab',
+    position: 'object-[40%_30%]',
   },
   {
     title: 'Emotional',
-    text: 'We help children grow in confidence, handle setbacks and believe in what they can do.',
+    text: 'Individual attention and mindfulness activities help children build confidence and emotional resilience.',
     image: pledge,
-    alt: 'A student in school uniform holds out an arm and looks ahead under a blue sky',
-    position: 'object-[60%_40%]',
+    alt: 'Young DDM students practicing outdoor mindfulness exercises with their teacher',
+    position: 'object-[55%_35%]',
   },
   {
     title: 'Physical',
-    text: 'Cricket, football, basketball, athletics and yoga build fitness, stamina and sportsmanship.',
+    text: 'Grounds for cricket, football, basketball, yoga and athletics, supervised by physical education coaches.',
     image: sports,
-    alt: 'A student in mid-throw on the school ground while classmates watch',
-    position: 'object-[70%_50%]',
+    alt: 'A DDM student in cricket whites jumping over agility hurdles on the school ground',
+    position: 'object-[50%_25%]',
   },
   {
     title: 'Social',
-    text: 'In house teams, students learn to listen, share responsibility and cheer for one another.',
+    text: 'Scout & Guide, drama, debate and school events teach students to work together and lead with empathy.',
     image: houses,
-    alt: 'Students seated in their house teams behind Sparklers, Masters and Block Buster house banners',
+    alt: 'DDM students smiling together while presenting a gift to a teacher during a school event',
+    position: 'object-[50%_25%]',
   },
   {
     title: 'Spiritual and moral',
-    text: 'Daily prayer and reflection sit alongside our values of integrity, compassion and respect.',
+    text: 'Moral values, yoga, cultural heritage and civic responsibility are part of the daily routine, guided by integrity and compassion.',
     image: assembly,
-    alt: 'Students with folded hands and closed eyes at morning assembly',
-    position: 'object-[50%_35%]',
+    alt: 'Senior DDM students practicing pranayama outdoors on the campus lawn',
+    position: 'object-[50%_25%]',
   },
 ];
 
@@ -60,8 +62,8 @@ export default function Development() {
             <SectionHeading>Growing in every way</SectionHeading>
             <div data-reveal="rise" className="max-w-prose leading-relaxed">
               <p>
-                Marks are one part of growing up. School life at D.D.M also builds healthy bodies, steady minds, good
-                friendships and strong character.
+                We combine academic rigour with co-curricular opportunities, nurturing creativity, ethical integrity,
+                scientific curiosity and leadership in every child.
               </p>
               <BrochureButton className="mt-6" />
             </div>

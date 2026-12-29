@@ -1,14 +1,14 @@
 import type { BlogPost } from '@/types';
-import assembly from '@/public/images/assembly.jpg';
-import libraryStudy from '@/public/images/DDM-70-scaled.jpg';
-import classroom from '@/public/images/classroom.jpg';
-import smartClassroom from '@/public/images/facilities/smart-classroom.jpg';
-import transport from '@/public/images/facilities/transport.jpg';
-import houseTeams from '@/public/images/house-teams.jpg';
-import library from '@/public/images/library.jpg';
-import schoolBuilding from '@/public/images/school-building.jpg';
-import scienceLab from '@/public/images/science-lab.jpg';
-import sports from '@/public/images/sports.jpg';
+import assembly from '@/public/images/blog/yoga-mindfulness.webp';
+import libraryStudy from '@/public/images/blog/board-exam-banner.webp';
+import classroom from '@/public/images/blog/board-exam-preparation.webp';
+import smartClassroom from '@/public/images/blog/smart-classroom.webp';
+import transport from '@/public/images/blog/transport.webp';
+import houseTeams from '@/public/images/blog/house-teams.webp';
+import library from '@/public/images/blog/reading-habits.webp';
+import schoolBuilding from '@/public/images/blog/school-building.webp';
+import scienceLab from '@/public/images/blog/science-lab.webp';
+import sports from '@/public/images/blog/sports-physical-education.webp';
 
 /**
  * SAMPLE ARTICLES: placeholder content for the blog design. General advice only, so nothing here

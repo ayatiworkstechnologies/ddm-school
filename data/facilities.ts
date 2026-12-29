@@ -1,10 +1,11 @@
 import type { StaticImageData } from 'next/image';
-import houseTeams from '@/public/images/house-teams.jpg';
-import smartClassroom from '@/public/images/facilities/smart-classroom.jpg';
-import transport from '@/public/images/facilities/transport.jpg';
-import library from '@/public/images/library.jpg';
-import scienceLab from '@/public/images/science-lab.jpg';
-import sports from '@/public/images/sports.jpg';
+import houseTeams from '@/public/images/facilities/campus.webp';
+import computerLab from '@/public/images/facilities/computer-lab.webp';
+import smartClassroom from '@/public/images/facilities/smart-classroom.webp';
+import transport from '@/public/images/facilities/school-transport.webp';
+import library from '@/public/images/facilities/library.webp';
+import scienceLab from '@/public/images/facilities/chemistry-lab.webp';
+import sports from '@/public/images/facilities/sports-ground.webp';
 
 /**
  * Campus facilities, adapted from ddmgroup.in/facilities, in the order the page follows them through a school day.
@@ -33,7 +34,7 @@ export const facilities: Facility[] = [
       'Speed governor, first-aid kit and fire extinguisher on every bus',
       'Follows Supreme Court and CBSE school transport guidelines',
     ],
-    photo: { src: transport, alt: 'Yellow D.D.M Public School buses lined up with their drivers' },
+    photo: { src: transport, alt: 'Young DDM students in yellow uniforms standing beside the school bus with an attendant' },
   },
   {
     id: 'smart-classrooms',
@@ -45,7 +46,7 @@ export const facilities: Facility[] = [
       'Spacious, airy rooms with natural light and comfortable seating',
       'Updates for parents through the NIIT Quick College ERP',
     ],
-    photo: { src: smartClassroom, alt: 'A teacher explaining algebra terms on an interactive smart board' },
+    photo: { src: smartClassroom, alt: 'DDM students writing together during a classroom activity' },
   },
   {
     id: 'science-lab',
@@ -57,7 +58,7 @@ export const facilities: Facility[] = [
       'Precision measuring apparatus and digital balances',
       'Strict emergency safety rules',
     ],
-    photo: { src: scienceLab, alt: 'Senior students measuring liquids together at a chemistry lab bench' },
+    photo: { src: scienceLab, alt: 'A DDM student examining a specimen through a microscope in the science lab' },
   },
   {
     id: 'computer-lab',
@@ -65,6 +66,7 @@ export const facilities: Facility[] = [
     moment: 'Ideas turn into code, robots and media.',
     text: 'The lab is air-conditioned, with fast networked computers and up-to-date software.',
     points: ['Coding and the basics of AI', 'Multimedia skills', 'Robotics and STEM project kits for middle and high school'],
+    photo: { src: computerLab, alt: 'A DDM student working on a desktop computer in the computer lab' },
   },
   {
     id: 'library',
@@ -88,15 +90,15 @@ export const facilities: Facility[] = [
       'Inter-house leagues and training for CBSE cluster championships',
       'Yoga and meditation pavilion',
     ],
-    photo: { src: sports, alt: 'A student in mid-throw on the school ground while classmates watch' },
+    photo: { src: sports, alt: 'A DDM student in cricket whites jumping over agility hurdles on the school ground' },
   },
   {
     id: 'house-system',
     title: 'House system',
     moment: 'Everyone has a team to cheer for.',
-    text: 'Every student belongs to a house, such as Sparklers, Masters or Block Buster.',
+    text: 'Every student belongs to one of four houses: Udyam, Vishwas, Tejas or Chetana.',
     points: ['Inter-house sports and cultural competitions', 'Leadership roles for students in each house'],
-    photo: { src: houseTeams, alt: 'Students seated in their house teams behind Sparklers, Masters and Block Buster house banners' },
+    photo: { src: houseTeams, alt: 'DDM student leaders standing beside the Udyam, Vishwas, Tejas and Chetana house banners' },
   },
 ];
 

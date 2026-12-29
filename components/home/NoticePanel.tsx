@@ -10,13 +10,16 @@ import { notices } from '@/data/home';
 export default function NoticePanel() {
   const [index, setIndex] = useState(0);
   const step = (by: number) => setIndex((index + by + notices.length) % notices.length);
-  const { text, href } = notices[index];
+  const { text, href, isNew } = notices[index];
 
   return (
     <div className="w-full sm:w-80 short:w-72 short:shrink-0">
       <div className="glass flex min-h-36 flex-col p-5 short:min-h-32 short:p-4" aria-live="polite">
-        <p className="flex justify-between text-sm text-shirt">
-          Latest notices
+        <p className="flex items-center justify-between gap-2 text-sm text-shirt">
+          <span className="flex items-center gap-2">
+            Latest notices
+            {isNew && <span className="bg-gold px-2 py-0.5 text-xs font-semibold text-brand uppercase">New</span>}
+          </span>
           <span>{index + 1} of {notices.length}</span>
         </p>
         <p className="mt-3 text-xl leading-snug short:mt-2 short:text-lg">

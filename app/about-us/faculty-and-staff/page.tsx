@@ -6,8 +6,8 @@ import CtaBand from '@/components/shared/CtaBand';
 import PhotoHero from '@/components/shared/PhotoHero';
 import Container from '@/components/ui/Container';
 import { credentials, management, supportRoles, teachers } from '@/data/faculty';
-import classroom from '@/public/images/classroom.jpg';
-import transport from '@/public/images/facilities/transport.jpg';
+import classroom from '@/public/images/about-us/faculty-and-staff/banner.webp';
+import transport from '@/public/images/about-us/faculty-and-staff/faculty-group.webp';
 
 export const metadata: Metadata = {
   title: 'Faculty & Staff',
@@ -36,23 +36,33 @@ export default function FacultyStaffPage() {
 
       <section className="page-gutter py-16 md:py-24">
         <Container>
-          <h2 data-reveal="title" className={heading}>Meet the teachers</h2>
-          {/* The photos touch, like a staff group photo. Two or five columns keep ten teachers in full rows. */}
-          <ul className="roll-call mt-10 grid grid-cols-2 gap-y-8 md:grid-cols-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <h2 data-reveal="title" className={heading}>Meet the teachers</h2>
+            <p data-reveal="rise" className="max-w-md text-lg leading-relaxed text-slate-700 lg:pb-1">
+              {teachers.length} qualified Post Graduate Teachers (PGT) dedicated to academic excellence and student mentorship.
+            </p>
+          </div>
+          <ul className="roll-call mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6 lg:gap-y-12">
             {teachers.map(({ name, role, detail, photo }, index) => (
-              <li key={name} data-reveal="photo">
-                {photo && (
-                  <Image
-                    src={photo}
-                    alt={`Portrait of ${name}`}
-                    preload={index < 2}
-                    placeholder="blur"
-                    sizes="(min-width: 768px) 20vw, 50vw"
-                    className="aspect-square w-full object-cover object-top"
-                  />
-                )}
-                <p className="mt-3 pr-3 text-lg font-semibold leading-snug text-brand md:max-lg:text-base">{name}</p>
-                <p className="text-slate-700">{[role, detail].filter(Boolean).join(', ')}</p>
+              <li key={name} data-reveal="photo" className="group">
+                <div className="overflow-hidden bg-shirt">
+                  {photo && (
+                    <Image
+                      src={photo}
+                      alt={`Portrait of ${name}`}
+                      preload={index < 2}
+                      placeholder="blur"
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                      className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none"
+                    />
+                  )}
+                </div>
+                <div aria-hidden="true" className="mt-3 h-0.5 w-8 bg-gold transition-all duration-300 group-hover:w-full group-hover:bg-accent" />
+                <p className="mt-3 text-lg font-semibold leading-snug text-brand">{name}</p>
+                <p className="mt-1 text-sm leading-snug text-slate-600">
+                  <span className="font-semibold text-accent">{role}</span>
+                  {detail && <span> · {detail}</span>}
+                </p>
               </li>
             ))}
           </ul>

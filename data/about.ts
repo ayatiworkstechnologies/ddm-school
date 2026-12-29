@@ -1,9 +1,9 @@
 import type { StaticImageData } from 'next/image';
 import { stats } from '@/data/home';
-import assembly from '@/public/images/assembly.jpg';
-import classroom from '@/public/images/classroom.jpg';
-import lab from '@/public/images/science-lab.jpg';
-import sports from '@/public/images/sports.jpg';
+import assembly from '@/public/images/about-us/about-ddm-school/pillar-safety.png';
+import classroom from '@/public/images/about-us/about-ddm-school/pillar-curriculum.png';
+import lab from '@/public/images/about-us/about-ddm-school/pillar-labs.png';
+import sports from '@/public/images/about-us/about-ddm-school/pillar-sports.png';
 
 /** Shown in large type on the About page. Each word starts with one letter of DDM. */
 export const schoolWords = ['Discipline', 'Dedication', 'Merit'];
@@ -43,28 +43,28 @@ export const pillars: Pillar[] = [
     title: 'CBSE curriculum',
     text: 'Continuous and comprehensive evaluation that puts real understanding ahead of learning by rote.',
     image: classroom,
-    alt: 'A smiling DDM student in a navy sweater raises a hand in class',
+    alt: 'Primary DDM students practicing outdoor mindfulness and learning activities with a teacher',
     link: { label: 'See the curriculum', href: '/academics/curriculum-overview' },
   },
   {
     title: 'Digital classrooms and labs',
     text: 'Smart boards, interactive simulations, and computer and science labs for hands-on learning.',
     image: lab,
-    alt: 'Senior students measuring liquids together at a chemistry lab bench',
+    alt: 'A DDM student working on a desktop computer in the lab',
     link: { label: 'See classrooms and labs', href: '/facilities#smart-classrooms' },
   },
   {
     title: 'Sports and athletics',
     text: 'Grounds for cricket, football, basketball, yoga and athletics, with trained physical education coaches.',
     image: sports,
-    alt: 'A student in mid-throw on the school ground while classmates watch',
+    alt: 'A DDM student in cricket whites jumping over agility hurdles on the school ground',
     link: { label: 'See sports', href: '/facilities#sports' },
   },
   {
     title: 'Safety and care',
     text: 'CCTV around the clock, fire-safety certified buildings, medical emergency response and a verified bus fleet.',
     image: assembly,
-    alt: 'Students with folded hands and closed eyes at morning assembly',
+    alt: 'Young DDM students in yellow uniforms standing beside the school bus with an attendant',
     link: { label: 'See school transport', href: '/facilities#transport' },
   },
 ];

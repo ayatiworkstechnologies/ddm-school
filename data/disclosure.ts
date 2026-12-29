@@ -10,7 +10,7 @@ export const generalInfo = [
   { label: 'Principal', value: 'Ashok Kumar Dogra, M.Phil (Chemistry), M.Ed (Education)' },
   { label: 'Official email', value: 'principal@ddmgroup.in', href: 'mailto:principal@ddmgroup.in' },
   // Only the first number is complete; the other two are one digit short on the source page
-  { label: 'Phone', value: '+91\u00a09109138010, +91\u00a0910938011, +91\u00a0910938012' },
+  { label: 'Phone', value: '+91\u00a091091\u00a038010, +91\u00a0910938011, +91\u00a0910938012' },
 ];
 
 const dir = '/documents/disclosure';

@@ -6,7 +6,7 @@ import PhotoHero from '@/components/shared/PhotoHero';
 import ButtonLink from '@/components/ui/ButtonLink';
 import Container from '@/components/ui/Container';
 import { streams } from '@/data/curriculum';
-import lab from '@/public/images/science-lab.jpg';
+import lab from '@/public/images/academics/curriculum-overview/banner.webp';
 
 export const metadata: Metadata = {
   title: 'Curriculum Overview',

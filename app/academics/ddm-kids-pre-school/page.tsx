@@ -5,7 +5,7 @@ import KidsTower from '@/components/shared/KidsTower';
 import PhotoHero from '@/components/shared/PhotoHero';
 import Container from '@/components/ui/Container';
 import { kidsIntro, kidsValues } from '@/data/kids';
-import building from '@/public/images/school-building.jpg';
+import building from '@/public/images/academics/ddm-kids-pre-school/banner.webp';
 
 export const metadata: Metadata = {
   title: 'DDM Kids Pre-School',

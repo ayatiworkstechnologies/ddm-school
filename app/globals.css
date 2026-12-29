@@ -174,7 +174,7 @@ a, button, summary { outline-offset: 5px; }
 /* Section entrances, started by components/home/ScrollReveal.tsx.
    "wait" hides an element until it scrolls into view; "in" plays its entrance once. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-state='wait']:not([data-reveal='photos'], [data-reveal='cards'], [data-reveal='slide'], [data-reveal='name']),
+  [data-state='wait']:not([data-reveal='photos'], [data-reveal='cards'], [data-reveal='slide'], [data-reveal='name'], [data-reveal='words']),
   [data-state='wait']:is([data-reveal='photos'], [data-reveal='cards'], [data-reveal='slide']) > * { opacity: 0; }
 
   [data-state='in'] {
@@ -191,6 +191,20 @@ a, button, summary { outline-offset: 5px; }
     > :nth-child(5) { animation-delay: 360ms !important; }
     > :nth-child(n + 6) { animation-delay: 450ms !important; }
   }
+
+  /* Home section headings: each word rises out of its own line, one after another */
+  [data-reveal='words'] .word {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.1em;
+    vertical-align: top;
+  }
+  [data-reveal='words'] .word > span { display: inline-block; }
+  [data-state='wait'][data-reveal='words'] .word > span { translate: 0 115%; }
+  [data-state='in'][data-reveal='words'] .word > span {
+    animation: word-rise 850ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--w) * 80ms) backwards;
+  }
+  @keyframes word-rise { from { translate: 0 115%; } }
 
   /* Three school words on the About page: the red D, D, M stand alone, then each opens out into its word */
   [data-reveal='name'] > :last-child { --closed: inset(-20% 100% -20% 0); }
@@ -264,6 +278,21 @@ a, button, summary { outline-offset: 5px; }
   .album-leaf { animation: leaf-turn 900ms cubic-bezier(0.45, 0.1, 0.3, 1) both; }
   .album-leaf[data-back] { animation-name: leaf-turn-back; }
   @keyframes leaf-turn { from { transform: rotateY(0deg); opacity: 1; } 80% { opacity: 1; } to { transform: rotateY(-180deg); opacity: 0; } }
+
+  /* Video gallery cards: staggered rise on load and when switching category filters */
+  .video-card-in {
+    animation: video-rise 550ms calc(min(var(--i, 0), 8) * 65ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  @keyframes video-rise { from { opacity: 0; translate: 0 1.25rem; } }
+
+  /* Subtle pulse on the video play chip when hovered */
+  .video-play-chip {
+    transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 280ms ease;
+  }
+  .group:hover .video-play-chip {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 8px rgb(226 195 108 / 0.28);
+  }
   @keyframes leaf-turn-back { from { transform: rotateY(-180deg); opacity: 1; } 80% { opacity: 1; } to { transform: rotateY(0deg); opacity: 0; } }
 
   /* School photo tour: each photo drifts slowly while its bar fills, and the full bar moves the tour on */
@@ -451,28 +480,27 @@ html.type-serif {
 [data-bar] :is(.logo-colour, .logo-white) { transition: opacity 300ms; }
 header > .page-gutter { transition: background-color 300ms; }
 
-/* The bar has white text and the white crest in both states: clear over the banner, then on a navy band once it sticks */
+/* The bar has white text and the official coloured crest on a white badge in both states */
 [data-bar] {
   background-color: transparent;
   box-shadow: none;
   color: #fff;
 
-  & .logo-colour { opacity: 0; }
-  & .logo-white { opacity: 1; }
+  & .logo-colour { opacity: 1; }
+  & .logo-white { opacity: 0; }
   /* Tagline and the current page in gold instead of red; hover in gold too. Drop-down panels and the phone menu stay as they are */
   & .text-accent:not(dialog *, details > div *) { color: var(--color-gold); }
   & :is(a, summary, button):not(.btn, dialog *, details > div *):hover { color: var(--color-gold); }
 }
-/* Over the banner: no background and no text shadow; the shade at the top of the banner photos keeps the menu readable */
 /* Once the page scrolls and the bar sticks: a deep navy band from edge to edge, like ehws.edu.in */
 header:has([data-bar]:not([data-clear])) > .page-gutter { background-color: var(--color-brand-deep); }
-/* With the bar clear, banner photos get a soft shade at the top so the menu reads on bright photos */
+/* With the bar clear, banner photos get a soft shade at the top so the logo and menu read clearly on bright photos */
 :is(main > section.isolate:first-child, .home-soft > section:first-of-type)::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   z-index: -1;
-  height: 16rem;
-  background: linear-gradient(rgb(8 13 50 / 0.6), transparent);
+  height: 18rem;
+  background: linear-gradient(rgb(8 13 50 / 0.72), transparent);
   pointer-events: none;
 }
